@@ -1,0 +1,114 @@
+@import "c/ataturkStyles";
+
+:host {
+  display: block;
+}
+
+.stage {
+  padding: 1.25rem 1.5rem 2rem;
+  border: 1px solid var(--ata-line);
+  border-radius: var(--ata-radius);
+  background: var(--ata-paper);
+}
+
+.stage__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.counter {
+  margin: 0;
+  color: var(--ata-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--ata-red-dark);
+  border-radius: 50%;
+  background: var(--ata-surface);
+  color: var(--ata-red-dark);
+  cursor: pointer;
+}
+
+.control:hover {
+  background: #fdf0f0;
+}
+
+.control__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.featured {
+  margin: 0.5rem 0 0;
+}
+
+.featured__mark {
+  display: block;
+  height: 3.25rem;
+  color: var(--ata-red);
+  font-family: var(--ata-font-serif);
+  font-size: 6rem;
+  line-height: 1;
+}
+
+.featured__quote {
+  margin: 0;
+}
+
+.featured__quote p {
+  margin: 0;
+  max-width: 52rem;
+  color: var(--ata-ink);
+  font-family: var(--ata-font-serif);
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.featured__caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.featured__source {
+  color: var(--ata-ink-soft);
+  font-weight: 600;
+}
+
+.featured__date {
+  color: var(--ata-muted);
+}
+
+.topics {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .stage {
+    padding: 1.5rem 2.5rem 2.5rem;
+  }
+
+  /* Kısa ve uzun sözler arasında geçişte konu düğmeleri yerinden oynamasın */
+  .featured {
+    min-height: 17rem;
+  }
+}

@@ -1,0 +1,14 @@
+<template>
+  <section class={sectionClass} aria-labelledby="bolum-baslik">
+    <div class="section__inner">
+      <header class="section__header">
+        <p class="section__eyebrow">{section.eyebrow}</p>
+        <h2 class="section__title" id="bolum-baslik" tabindex="-1">
+          {section.title}
+        </h2>
+        <p class="section__lead">{section.lead}</p>
+      </header>
+      <slot></slot>
+    </div>
+  </section>
+</template>

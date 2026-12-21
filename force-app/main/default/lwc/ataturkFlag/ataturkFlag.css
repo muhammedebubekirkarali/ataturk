@@ -1,0 +1,15 @@
+:host {
+  display: inline-block;
+  line-height: 0;
+}
+
+.flag {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.flag_emblem {
+  aspect-ratio: 404 / 300;
+}

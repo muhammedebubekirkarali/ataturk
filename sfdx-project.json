@@ -1,0 +1,19 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    }
+  ],
+  "name": "ataturk",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "68.0",
+  "replacements": [
+    {
+      "filename": "force-app/main/default/networks/Ataturk.network-meta.xml",
+      "stringToReplace": "site-admin@example.com",
+      "replaceWithEnv": "SITE_ADMIN_EMAIL"
+    }
+  ]
+}

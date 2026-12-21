@@ -1,0 +1,69 @@
+@import "c/ataturkStyles";
+
+:host {
+  display: block;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ata-line-strong);
+  list-style: none;
+}
+
+.source {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--ata-line);
+}
+
+.source__author {
+  color: var(--ata-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.source__title {
+  color: var(--ata-ink);
+  font-family: var(--ata-font-serif);
+  font-size: 1.125rem;
+  font-style: italic;
+}
+
+.source__title_link {
+  justify-self: start;
+  color: var(--ata-red-dark);
+  font-style: normal;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.source__title_link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.source__detail {
+  color: var(--ata-muted);
+  font-size: 0.9375rem;
+}
+
+.disclaimer {
+  max-width: 46rem;
+  margin: 1.5rem 0 0;
+  color: var(--ata-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 900px) {
+  .source {
+    grid-template-columns: 16rem minmax(0, 1fr) minmax(0, 18rem);
+    align-items: baseline;
+    gap: 1.5rem;
+  }
+
+  .source__detail {
+    text-align: right;
+  }
+}

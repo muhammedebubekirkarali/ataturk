@@ -1,0 +1,76 @@
+<template>
+  <div class="quotes">
+    <div class="stage">
+      <div class="stage__bar">
+        <p class="counter">
+          <span aria-hidden="true">{position} / {total}</span>
+          <span class="visually-hidden">{counterLabel}</span>
+        </p>
+        <div class="controls">
+          <button
+            class="control control_previous"
+            type="button"
+            onclick={handlePrevious}
+          >
+            <svg class="control__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M15 5l-7 7 7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <span class="visually-hidden">Önceki söz</span>
+          </button>
+          <button
+            class="control control_next"
+            type="button"
+            onclick={handleNext}
+          >
+            <svg class="control__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9 5l7 7-7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <span class="visually-hidden">Sonraki söz</span>
+          </button>
+        </div>
+      </div>
+
+      <figure class="featured" aria-live="polite" aria-atomic="true">
+        <span class="featured__mark" aria-hidden="true">“</span>
+        <blockquote class="featured__quote">
+          <p>{current.text}</p>
+        </blockquote>
+        <figcaption class="featured__caption">
+          <span class="featured__source">{current.source}</span>
+          <span class="featured__date"
+            ><span class="visually-hidden">,&nbsp;</span>{current.date}</span
+          >
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="chips topics" role="group" aria-label="Konuya göre söz seç">
+      <template for:each={topics} for:item="topic">
+        <button
+          key={topic.id}
+          class="chip"
+          type="button"
+          aria-current={topic.current}
+          data-id={topic.id}
+          onclick={handleTopicClick}
+        >
+          {topic.label}
+        </button>
+      </template>
+    </div>
+  </div>
+</template>

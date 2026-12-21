@@ -1,0 +1,17 @@
+<template>
+  <ol class="battles">
+    <template for:each={battles} for:item="battle">
+      <li key={battle.id} class="card battle">
+        <p class="battle__years">{battle.years}</p>
+        <h3 class="battle__name">{battle.name}</h3>
+        <p class="battle__role">{battle.role}</p>
+        <p class="battle__text">{battle.text}</p>
+        <template lwc:if={battle.quote}>
+          <blockquote class="battle__quote">
+            <p>“{battle.quote}”</p>
+          </blockquote>
+        </template>
+      </li>
+    </template>
+  </ol>
+</template>

@@ -1,0 +1,13 @@
+<template>
+  <ol class="principles">
+    <template for:each={principles} for:item="principle">
+      <li key={principle.id} class="principle">
+        <span class="principle__number" aria-hidden="true"
+          >{principle.number}</span
+        >
+        <h3 class="principle__title">{principle.title}</h3>
+        <p class="principle__text">{principle.text}</p>
+      </li>
+    </template>
+  </ol>
+</template>

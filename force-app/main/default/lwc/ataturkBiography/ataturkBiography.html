@@ -1,0 +1,44 @@
+<template>
+  <div class="bio">
+    <div
+      class="bio__tabs"
+      role="tablist"
+      aria-label="Hayatının dönemleri"
+      onkeydown={handleKeyDown}
+    >
+      <template for:each={tabs} for:item="tab">
+        <button
+          key={tab.id}
+          class="bio__tab"
+          type="button"
+          role="tab"
+          id={tab.id}
+          aria-selected={tab.ariaSelected}
+          aria-controls="bio-panel"
+          tabindex={tab.tabIndex}
+          data-id={tab.id}
+          onclick={handleTabClick}
+        >
+          <span class="bio__tab-period">{tab.period}</span>
+          <span class="visually-hidden">,&nbsp;</span>
+          <span class="bio__tab-title">{tab.title}</span>
+        </button>
+      </template>
+    </div>
+
+    <div
+      class="bio__panel"
+      role="tabpanel"
+      id="bio-panel"
+      aria-labelledby={activeChapter.id}
+      tabindex="0"
+    >
+      <p class="bio__period">{activeChapter.period}</p>
+      <h3 class="bio__title">{activeChapter.title}</h3>
+      <template for:each={activeChapter.paragraphs} for:item="paragraph">
+        <p key={paragraph} class="bio__text">{paragraph}</p>
+      </template>
+      <p class="bio__progress">{progressLabel}</p>
+    </div>
+  </div>
+</template>

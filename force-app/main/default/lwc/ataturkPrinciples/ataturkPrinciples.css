@@ -1,0 +1,57 @@
+@import "c/ataturkStyles";
+
+:host {
+  display: block;
+}
+
+.principles {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.principle {
+  padding: 1.75rem 1.5rem 1.625rem;
+  border: 1px solid var(--ata-dark-line);
+  border-radius: var(--ata-radius);
+  background: var(--ata-dark-raised);
+}
+
+.principle__number {
+  display: block;
+  color: var(--ata-gold-light);
+  font-family: var(--ata-font-serif);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.principle__title {
+  margin: 1rem 0 0;
+  color: var(--ata-on-dark);
+  font-family: var(--ata-font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.principle__text {
+  margin: 0.625rem 0 0;
+  color: var(--ata-on-dark-muted);
+  line-height: 1.65;
+}
+
+@media (min-width: 640px) {
+  .principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .principles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}

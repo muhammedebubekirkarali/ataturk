@@ -1,0 +1,16 @@
+{
+  "type": "sfdc_cms__languageSettings",
+  "title": "LanguageContent",
+  "contentBody": {
+    "languages": [
+      {
+        "locale": "tr",
+        "label": "Turkish",
+        "isActive": true,
+        "isAuthoringOnly": false
+      }
+    ],
+    "defaultLocale": "tr"
+  },
+  "urlName": "languagecontent"
+}

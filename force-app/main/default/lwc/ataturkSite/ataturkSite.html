@@ -1,0 +1,191 @@
+<template>
+  <div class="site" lang="tr" onkeydown={handleKeyDown}>
+    <a
+      class="skip-link"
+      href="#giris"
+      data-target="giris"
+      onclick={handleNavClick}
+      >İçeriğe atla</a
+    >
+
+    <header class="masthead">
+      <div class="container masthead__inner">
+        <a
+          class="brand"
+          href="#giris"
+          data-target="giris"
+          onclick={handleNavClick}
+        >
+          <c-ataturk-flag class="brand__flag"></c-ataturk-flag>
+          <span class="brand__name">Mustafa Kemal Atatürk</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded={menuExpanded}
+          aria-controls="ana-menu"
+          onclick={handleMenuToggle}
+        >
+          <svg class="menu-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            ></path>
+          </svg>
+          <span>Menü</span>
+        </button>
+
+        <nav class={navClass} id="ana-menu" aria-label="Bölümler">
+          <ul class="nav__list">
+            <template for:each={navItems} for:item="item">
+              <li key={item.id} class="nav__item">
+                <a
+                  class={item.className}
+                  href={item.href}
+                  data-target={item.id}
+                  aria-current={item.ariaCurrent}
+                  onclick={handleNavClick}
+                  >{item.label}</a
+                >
+              </li>
+            </template>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero" data-section="giris" aria-labelledby="hero-baslik">
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="hero__eyebrow">{hero.eyebrow}</p>
+            <h1 class="hero__title" id="hero-baslik" tabindex="-1">
+              {hero.name}
+            </h1>
+            <p class="hero__lifespan">{hero.lifespan}</p>
+            <p class="hero__lead">{hero.lead}</p>
+            <div class="hero__actions">
+              <a
+                class="hero__button hero__button_primary"
+                href="#hayati"
+                data-target="hayati"
+                onclick={handleNavClick}
+                >Hayatını keşfet</a
+              >
+              <a
+                class="hero__button"
+                href="#kronoloji"
+                data-target="kronoloji"
+                onclick={handleNavClick}
+                >Kronolojiye göz at</a
+              >
+            </div>
+          </div>
+
+          <figure class="hero__aside">
+            <c-ataturk-flag
+              class="hero__emblem"
+              variant="emblem"
+            ></c-ataturk-flag>
+            <blockquote class="hero__motto">
+              <p>“{hero.motto}”</p>
+            </blockquote>
+            <figcaption class="hero__motto-source">
+              Mustafa Kemal Atatürk
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="facts" aria-labelledby="rakamlar-baslik">
+        <div class="container">
+          <h2 class="visually-hidden" id="rakamlar-baslik">
+            Rakamlarla Atatürk
+          </h2>
+          <dl class="facts__list">
+            <template for:each={facts} for:item="fact">
+              <div key={fact.id} class="fact">
+                <dt class="fact__label">{fact.label}</dt>
+                <dd class="fact__value">{fact.value}</dd>
+                <dd class="fact__detail">{fact.detail}</dd>
+              </div>
+            </template>
+          </dl>
+        </div>
+      </section>
+
+      <c-ataturk-section name="hayati" data-section="hayati">
+        <c-ataturk-biography></c-ataturk-biography>
+      </c-ataturk-section>
+
+      <c-ataturk-section name="kronoloji" tone="paper" data-section="kronoloji">
+        <c-ataturk-timeline></c-ataturk-timeline>
+      </c-ataturk-section>
+
+      <c-ataturk-section name="komutan" data-section="komutan">
+        <c-ataturk-battles></c-ataturk-battles>
+      </c-ataturk-section>
+
+      <c-ataturk-section
+        name="inkilaplar"
+        tone="paper"
+        data-section="inkilaplar"
+      >
+        <c-ataturk-reforms></c-ataturk-reforms>
+      </c-ataturk-section>
+
+      <c-ataturk-section name="ilkeler" tone="dark" data-section="ilkeler">
+        <c-ataturk-principles></c-ataturk-principles>
+      </c-ataturk-section>
+
+      <c-ataturk-section name="sozler" data-section="sozler">
+        <c-ataturk-quotes></c-ataturk-quotes>
+      </c-ataturk-section>
+
+      <c-ataturk-section name="eserler" tone="paper" data-section="eserler">
+        <c-ataturk-works></c-ataturk-works>
+      </c-ataturk-section>
+
+      <c-ataturk-section name="anitkabir" data-section="anitkabir">
+        <c-ataturk-anitkabir></c-ataturk-anitkabir>
+      </c-ataturk-section>
+
+      <c-ataturk-section name="kaynakca" tone="paper" data-section="kaynakca">
+        <c-ataturk-sources></c-ataturk-sources>
+      </c-ataturk-section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <c-ataturk-flag class="footer__flag"></c-ataturk-flag>
+          <div>
+            <p class="footer__name">Mustafa Kemal Atatürk</p>
+            <p class="footer__dates">1881 – 1938</p>
+          </div>
+        </div>
+        <p class="footer__motto">“Yurtta sulh, cihanda sulh.”</p>
+        <a
+          class="footer__top"
+          href="#giris"
+          data-target="giris"
+          onclick={handleNavClick}
+        >
+          <span aria-hidden="true">↑</span>
+          <span>Başa dön</span>
+        </a>
+      </div>
+      <div class="container">
+        <p class="footer__note">
+          Bu site, Mustafa Kemal Atatürk'ün hayatını, mücadelesini ve mirasını
+          tanıtmak amacıyla hazırlanmıştır. Bilgiler kaynakçada yer alan
+          eserlere ve resmî kaynaklara dayanır.
+        </p>
+      </div>
+    </footer>
+  </div>
+</template>

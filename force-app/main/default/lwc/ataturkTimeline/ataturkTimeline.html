@@ -1,0 +1,78 @@
+<template>
+  <div class="timeline">
+    <aside class="today" aria-labelledby="tarihte-bugun">
+      <c-ataturk-flag class="today__flag"></c-ataturk-flag>
+      <div class="today__body">
+        <h3 class="today__title" id="tarihte-bugun">
+          Tarihte bugün · {todayLabel}
+        </h3>
+        <template lwc:if={hasTodayEvents}>
+          <ul class="today__list">
+            <template for:each={todayEvents} for:item="item">
+              <li key={item.id} class="today__item">
+                <span class="today__years">{item.yearsLabel}</span>
+                <span class="visually-hidden">,&nbsp;</span>
+                <span class="today__event">{item.date}: {item.title}</span>
+              </li>
+            </template>
+          </ul>
+        </template>
+        <template lwc:else>
+          <p class="today__text">
+            Bugün kronolojideki bir olayın yıl dönümü değil.
+          </p>
+          <template lwc:if={hasUpcoming}>
+            <p class="today__next-label">Sıradaki yıl dönümü</p>
+            <ul class="today__list">
+              <template for:each={upcomingEvents} for:item="item">
+                <li key={item.id} class="today__item">
+                  <span class="today__years">{item.daysLabel}</span>
+                  <span class="visually-hidden">,&nbsp;</span>
+                  <span class="today__event"
+                    >{item.date}: {item.title} ({item.yearsLabel})</span
+                  >
+                </li>
+              </template>
+            </ul>
+          </template>
+        </template>
+      </div>
+    </aside>
+
+    <div class="chips" role="group" aria-label="Döneme göre filtrele">
+      <template for:each={eraOptions} for:item="era">
+        <button
+          key={era.id}
+          class="chip"
+          type="button"
+          aria-pressed={era.pressed}
+          data-id={era.id}
+          onclick={handleEraClick}
+        >
+          <span>{era.label}</span>
+          <span class="chip__count"
+            ><span class="visually-hidden">,&nbsp;</span>{era.count}<span
+              class="visually-hidden"
+              >&nbsp;olay</span
+            ></span
+          >
+        </button>
+      </template>
+    </div>
+
+    <p class="result-count" aria-live="polite">{countLabel}</p>
+
+    <ol class="events">
+      <template for:each={visibleEvents} for:item="entry">
+        <li key={entry.id} class="event">
+          <time class="event__date" datetime={entry.iso}>{entry.date}</time>
+          <div class="event__body">
+            <h3 class="event__title">{entry.title}</h3>
+            <p class="event__text">{entry.text}</p>
+            <span class="badge">{entry.eraLabel}</span>
+          </div>
+        </li>
+      </template>
+    </ol>
+  </div>
+</template>

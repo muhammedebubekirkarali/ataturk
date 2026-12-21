@@ -1,0 +1,35 @@
+<template>
+  <div class="sources">
+    <ol class="list">
+      <template for:each={sources} for:item="source">
+        <li key={source.id} class="source">
+          <span class="source__author"
+            >{source.author}<span class="visually-hidden">:&nbsp;</span></span
+          >
+          <template lwc:if={source.url}>
+            <a
+              class="source__title source__title_link"
+              href={source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              >{source.title}<span class="visually-hidden"
+                >&nbsp;(yeni sekmede açılır)</span
+              ></a
+            >
+          </template>
+          <template lwc:else>
+            <cite class="source__title">{source.title}</cite>
+          </template>
+          <span class="source__detail"
+            ><span class="visually-hidden">,&nbsp;</span>{source.detail}</span
+          >
+        </li>
+      </template>
+    </ol>
+    <p class="disclaimer">
+      Tarihler ve alıntılar bu kaynaklardan derlenmiştir. Sözler, okunabilirlik
+      için günümüz yazımıyla verilmiştir; akademik çalışmalarda birincil
+      kaynaklara başvurulması önerilir.
+    </p>
+  </div>
+</template>
