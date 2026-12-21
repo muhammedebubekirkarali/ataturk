@@ -1,57 +1,66 @@
 @import "c/ataturkStyles";
 
 :host {
+  --ata-focus: var(--ata-gold-soft);
   display: block;
 }
 
 .principles {
   display: grid;
-  gap: 1rem;
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--ata-night-line);
   list-style: none;
 }
 
 .principle {
-  padding: 1.75rem 1.5rem 1.625rem;
-  border: 1px solid var(--ata-dark-line);
-  border-radius: var(--ata-radius);
-  background: var(--ata-dark-raised);
+  padding: 2rem 0 2.25rem;
+  border-bottom: 1px solid var(--ata-night-line);
 }
 
 .principle__number {
   display: block;
-  color: var(--ata-gold-light);
-  font-family: var(--ata-font-serif);
-  font-size: 2.25rem;
-  font-weight: 700;
+  color: var(--ata-gold);
+  font-family: var(--ata-font-display);
+  font-size: 3.25rem;
+  font-weight: 500;
   line-height: 1;
 }
 
 .principle__title {
-  margin: 1rem 0 0;
+  margin: 1.25rem 0 0;
   color: var(--ata-on-dark);
-  font-family: var(--ata-font-serif);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.25;
+  font-family: var(--ata-font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
 .principle__text {
-  margin: 0.625rem 0 0;
+  max-width: 24rem;
+  margin: 0.75rem 0 0;
   color: var(--ata-on-dark-muted);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .principles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
   .principles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
+  }
+
+  .principle {
+    padding: 2.5rem 2.5rem 2.75rem 0;
+  }
+
+  .principle:not(:nth-child(3n + 1)) {
+    padding-left: 2.5rem;
+    border-left: 1px solid var(--ata-night-line);
   }
 }

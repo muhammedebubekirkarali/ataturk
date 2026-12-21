@@ -1,0 +1,368 @@
+@import "c/ataturkStyles";
+
+:host {
+  --ata-focus: var(--ata-gold-soft);
+  display: block;
+}
+
+.journey {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.journey__map {
+  min-width: 0;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.map__neighbors {
+  fill: var(--ata-night-raised);
+  stroke: var(--ata-night-line);
+  stroke-width: 0.8;
+}
+
+.map__land {
+  fill: #2a221c;
+  stroke: rgba(201, 164, 92, 0.75);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.map__lakes {
+  fill: var(--ata-night);
+  stroke: rgba(201, 164, 92, 0.4);
+  stroke-width: 0.6;
+}
+
+.map__route {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map__route_sea {
+  stroke: var(--ata-gold);
+  stroke-width: 2;
+  stroke-dasharray: 2 7;
+}
+
+.map__route_land {
+  stroke: var(--ata-red);
+  stroke-width: 2.6;
+}
+
+/* Görünüme girince kara yolu baştan sona çizilir */
+.reveal-ready .map__route_land {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.8s 0.4s var(--ata-ease);
+}
+
+.reveal-ready [data-visible] .map__route_land {
+  stroke-dashoffset: 0;
+}
+
+.marker {
+  cursor: pointer;
+}
+
+.marker__halo {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.5;
+  transition:
+    fill 0.3s var(--ata-ease),
+    stroke 0.3s var(--ata-ease);
+}
+
+.marker__dot {
+  fill: var(--ata-gold);
+  stroke: var(--ata-night);
+  stroke-width: 2;
+  transition: fill 0.3s var(--ata-ease);
+}
+
+.marker_kongre .marker__dot {
+  fill: var(--ata-night);
+  stroke: var(--ata-gold);
+  stroke-width: 2.5;
+}
+
+.marker_muharebe .marker__dot {
+  fill: var(--ata-red);
+}
+
+.marker_antlasma .marker__dot {
+  fill: var(--ata-on-dark);
+}
+
+.marker__label {
+  fill: var(--ata-on-dark-muted);
+  font-family: var(--ata-font-label);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  paint-order: stroke;
+  stroke: var(--ata-night);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  transition: fill 0.3s var(--ata-ease);
+}
+
+.marker:hover .marker__label,
+.marker_selected .marker__label {
+  fill: var(--ata-on-dark);
+}
+
+.marker_selected .marker__halo {
+  fill: rgba(201, 164, 92, 0.16);
+  stroke: var(--ata-gold-soft);
+}
+
+.marker_selected.marker_muharebe .marker__halo {
+  fill: rgba(227, 10, 23, 0.18);
+  stroke: var(--ata-red);
+}
+
+.marker_selected .marker__label {
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ata-on-dark-muted);
+  font-family: var(--ata-font-label);
+  font-size: 0.8125rem;
+}
+
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend__item::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ata-gold);
+}
+
+.legend__item_kongre::before {
+  box-sizing: border-box;
+  border: 2px solid var(--ata-gold);
+  background: transparent;
+}
+
+.legend__item_muharebe::before {
+  background: var(--ata-red);
+}
+
+.legend__item_antlasma::before {
+  background: var(--ata-on-dark);
+}
+
+.map__credit {
+  margin: 0.75rem 0 0;
+  color: var(--ata-on-dark-muted);
+}
+
+/* Durak paneli */
+.journey__panel {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.stop {
+  min-height: 15rem;
+  padding: 1.75rem;
+  border: 1px solid var(--ata-night-line);
+  border-radius: var(--ata-radius);
+  background: var(--ata-night-raised);
+}
+
+.stop__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.stop__kind {
+  color: var(--ata-gold);
+}
+
+.stop__date {
+  color: var(--ata-on-dark-muted);
+  font-family: var(--ata-font-label);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+}
+
+.stop__title {
+  margin: 0.75rem 0 0;
+  color: var(--ata-on-dark);
+  font-family: var(--ata-font-display);
+  font-size: clamp(1.875rem, 3vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.stop__place {
+  margin: 0.5rem 0 0;
+  color: var(--ata-gold-soft);
+}
+
+.stop__text {
+  margin: 1rem 0 0;
+  color: var(--ata-on-dark);
+  line-height: 1.7;
+  opacity: 0.92;
+}
+
+.stop__figure {
+  max-width: 420px;
+  margin-top: 1.25rem;
+}
+
+.stop__controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stop__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--ata-night-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ata-on-dark);
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ata-ease),
+    background-color 0.2s var(--ata-ease);
+}
+
+.stop__nav:hover {
+  border-color: var(--ata-gold);
+  background: rgba(201, 164, 92, 0.12);
+}
+
+.stop__nav-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.stop__counter {
+  margin: 0;
+  color: var(--ata-on-dark-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stops {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stops__button {
+  position: relative;
+  display: grid;
+  gap: 0.125rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.5rem 0.75rem 0.5rem 1.375rem;
+  border: 1px solid var(--ata-night-line);
+  border-radius: var(--ata-radius);
+  background: transparent;
+  color: var(--ata-on-dark);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ata-ease),
+    background-color 0.2s var(--ata-ease);
+}
+
+.stops__button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.625rem;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--ata-gold);
+}
+
+.stops__button_kongre::before {
+  box-sizing: border-box;
+  border: 1.5px solid var(--ata-gold);
+  background: transparent;
+}
+
+.stops__button_muharebe::before {
+  background: var(--ata-red);
+}
+
+.stops__button_antlasma::before {
+  background: var(--ata-on-dark);
+}
+
+.stops__button:hover {
+  border-color: var(--ata-on-dark-muted);
+}
+
+.stops__button[aria-current="true"] {
+  border-color: var(--ata-gold);
+  background: rgba(201, 164, 92, 0.12);
+}
+
+.stops__date {
+  color: var(--ata-on-dark-muted);
+  font-family: var(--ata-font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+}
+
+.stops__place {
+  font-family: var(--ata-font-label);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+@media (min-width: 1100px) {
+  .journey {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .journey__panel {
+    position: sticky;
+    top: 92px;
+  }
+}

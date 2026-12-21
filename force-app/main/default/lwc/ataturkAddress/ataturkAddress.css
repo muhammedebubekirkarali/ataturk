@@ -1,0 +1,88 @@
+@import "c/ataturkStyles";
+
+:host {
+  --ata-focus: var(--ata-gold-soft);
+  display: block;
+}
+
+.address {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding-top: 3.5rem;
+}
+
+.address__text {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.address__text::before {
+  content: "“";
+  content: "“" / "";
+  position: absolute;
+  top: -0.5em;
+  left: -0.05em;
+  color: rgba(227, 10, 23, 0.55);
+  font-family: var(--ata-font-display);
+  font-size: 9rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.address__paragraph {
+  margin: 0 0 1.5rem;
+  color: var(--ata-on-dark);
+  font-family: var(--ata-font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.65;
+  opacity: 0.92;
+}
+
+.address__paragraph_first {
+  position: relative;
+  color: var(--ata-gold-soft);
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  font-style: italic;
+  line-height: 1.3;
+  opacity: 1;
+}
+
+.address__paragraph_last {
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--ata-night-line);
+  color: var(--ata-gold-soft);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-style: italic;
+  line-height: 1.4;
+  opacity: 1;
+}
+
+.address__caption {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+.address__signature {
+  display: block;
+  width: 180px;
+  height: auto;
+  opacity: 0.85;
+}
+
+.address__source {
+  color: var(--ata-on-dark);
+  font-family: var(--ata-font-label);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.address__note {
+  color: var(--ata-on-dark-muted);
+  font-size: 0.875rem;
+}

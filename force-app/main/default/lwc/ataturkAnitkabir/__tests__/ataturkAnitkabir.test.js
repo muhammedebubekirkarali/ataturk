@@ -34,4 +34,36 @@ describe("c-ataturk-anitkabir", () => {
       `${ANITKABIR.link.label} (yeni sekmede açılır)`
     );
   });
+  function renderAt(referenceTime) {
+    const element = createElement("c-ataturk-anitkabir", {
+      is: AtaturkAnitkabir
+    });
+    element.referenceTime = referenceTime;
+    document.body.appendChild(element);
+    return element.shadowRoot;
+  }
+
+  const countdown = (root) =>
+    root.querySelector(".commemoration__countdown").textContent.trim();
+
+  it("bir sonraki 10 Kasım saygı duruşuna kalan süreyi yazar", () => {
+    expect(countdown(renderAt("2026-12-21T09:00:00Z"))).toBe(
+      "Bir sonraki saygı duruşuna 323 gün 21 saat var."
+    );
+  });
+
+  it("saygı duruşu dakikasında anma metnini gösterir", () => {
+    expect(countdown(renderAt("2027-11-10T06:05:20Z"))).toBe(
+      "Şu anda saygı duruşu: Atatürk'ü saygı ve minnetle anıyoruz."
+    );
+  });
+
+  it("Anıtkabir ve Şeref Holü fotoğraflarını gösterir", () => {
+    const root = renderAt("2026-12-21T09:00:00Z");
+    expect(root.querySelector(".banner").imageId).toBe(ANITKABIR.imageId);
+    const photos = [...root.querySelectorAll(".part__figure")];
+    expect(photos.map((figure) => figure.imageId)).toEqual([
+      "anitkabir-seref-holu"
+    ]);
+  });
 });

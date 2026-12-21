@@ -4,131 +4,123 @@
   display: block;
 }
 
-.bio {
+.intro {
   display: grid;
-  gap: 1.5rem;
+  gap: 2.5rem;
+  margin-bottom: 5rem;
 }
 
-.bio__tabs {
-  display: flex;
-  gap: 0.5rem;
-  margin: 0 -1.25rem;
-  padding: 0.25rem 1.25rem 0.5rem;
-  overflow-x: auto;
-  scrollbar-width: thin;
+.intro__title {
+  margin: 0 0 1.25rem;
+  color: var(--ata-red-text);
 }
 
-.bio__tab {
-  /* İçindeki gizli ayraçların konum kutusu olsun; yoksa sayfa yatayda taşar */
-  position: relative;
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.125rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--ata-line);
-  border-radius: var(--ata-radius-small);
-  background: var(--ata-surface);
+.intro__paragraph {
+  margin: 0 0 1.25rem;
+  color: var(--ata-ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.intro__paragraph_lead {
   color: var(--ata-ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
+  font-family: var(--ata-font-display);
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.45;
 }
 
-.bio__tab:hover {
-  border-color: var(--ata-line-strong);
-}
-
-.bio__tab[aria-selected="true"] {
-  border-color: var(--ata-red-dark);
-  background: var(--ata-red-dark);
-  color: #ffffff;
-}
-
-.bio__tab-period {
-  color: var(--ata-muted);
-  font-size: 0.75rem;
+.intro__paragraph_lead::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  color: var(--ata-red-text);
+  font-size: 3.4em;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  font-variant-numeric: proportional-nums;
+  line-height: 0.8;
 }
 
-.bio__tab[aria-selected="true"] .bio__tab-period {
-  color: #ffffff;
+.intro__figure {
+  max-width: 420px;
 }
 
-.bio__tab-title {
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.bio__panel {
-  padding: 1.75rem 1.5rem;
-  border: 1px solid var(--ata-line);
-  border-radius: var(--ata-radius);
-  background: var(--ata-surface);
-  box-shadow: var(--ata-shadow);
-}
-
-.bio__period {
+.chapters {
+  display: grid;
+  gap: 4.5rem;
   margin: 0;
-  color: var(--ata-red-dark);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  padding: 0;
+  list-style: none;
 }
 
-.bio__title {
-  margin: 0.25rem 0 1.25rem;
-  font-family: var(--ata-font-serif);
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.2;
+.chapter {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding-top: 3rem;
+  border-top: 1px solid var(--ata-line);
 }
 
-.bio__text {
-  max-width: 42rem;
+.chapter__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.chapter__number {
+  color: var(--ata-red-text);
+  font-family: var(--ata-font-display);
+  font-size: 3.5rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.chapter__period {
+  color: var(--ata-muted);
+}
+
+.chapter__title {
+  margin: 0 0 1.25rem;
+  font-family: var(--ata-font-display);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.chapter__paragraph {
+  max-width: 36rem;
   margin: 0 0 1rem;
+  color: var(--ata-ink-soft);
   font-size: 1.0625rem;
   line-height: 1.75;
 }
 
-.bio__progress {
-  margin: 1.5rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--ata-line);
-  color: var(--ata-muted);
-  font-size: 0.875rem;
+.chapter__figure {
+  max-width: 560px;
 }
 
 @media (min-width: 900px) {
-  .bio {
-    grid-template-columns: 300px minmax(0, 1fr);
-    gap: 2.5rem;
+  .intro {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 4rem;
     align-items: start;
   }
 
-  .bio__tabs {
-    flex-direction: column;
-    margin: 0;
-    padding: 0;
-    overflow: visible;
+  .intro__figure {
+    justify-self: end;
+    width: 100%;
   }
 
-  .bio__tab {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.875rem 1.125rem;
+  .chapter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
   }
 
-  .bio__tab-period {
-    flex: none;
-    width: 6.5rem;
+  .chapter_reverse .chapter__text {
+    order: 2;
   }
 
-  .bio__panel {
-    padding: 2.5rem 3rem;
+  .chapter__figure {
+    justify-self: center;
+    width: 100%;
   }
 }

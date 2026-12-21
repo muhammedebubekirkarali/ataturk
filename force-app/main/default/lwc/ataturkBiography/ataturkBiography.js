@@ -1,81 +1,50 @@
 import { LightningElement } from "lwc";
-import { BIOGRAPHY } from "c/ataturkData";
-
-const KEY_STEPS = {
-  ArrowRight: 1,
-  ArrowDown: 1,
-  ArrowLeft: -1,
-  ArrowUp: -1
-};
+import { BIOGRAPHY, INTRO } from "c/ataturkData";
+import { observeReveal, padNumber } from "c/ataturkHelpers";
 
 /**
- * Hayat hikâyesini dönemlere ayıran sekmeler (WAI-ARIA sekme deseni):
- * yön tuşları sekmeler arasında dolaşır, Home ve End ilk ve son döneme gider.
+ * Hayat hikâyesi: kısa bir özet ve fotoğraflarla anlatılan altı dönem.
  */
 export default class AtaturkBiography extends LightningElement {
-  activeIndex = 0;
-  focusPending = false;
+  intro = INTRO;
+  revealReady = false;
+  stopReveal;
+  revealInitialized = false;
 
-  get tabs() {
-    return BIOGRAPHY.map((chapter, index) => {
-      const selected = index === this.activeIndex;
-      return {
-        id: chapter.id,
-        title: chapter.title,
-        period: chapter.period,
-        ariaSelected: String(selected),
-        tabIndex: selected ? "0" : "-1"
-      };
-    });
+  get rootClass() {
+    return this.revealReady ? "bio reveal-ready" : "bio";
   }
 
-  get activeChapter() {
-    return BIOGRAPHY[this.activeIndex];
+  get introParagraphs() {
+    return INTRO.paragraphs.map((text, index) => ({
+      id: `ozet-${index}`,
+      text,
+      className:
+        index === 0
+          ? "intro__paragraph intro__paragraph_lead"
+          : "intro__paragraph"
+    }));
   }
 
-  get progressLabel() {
-    return `Dönem ${this.activeIndex + 1} / ${BIOGRAPHY.length}`;
-  }
-
-  handleTabClick(event) {
-    this.select(
-      BIOGRAPHY.findIndex(
-        (chapter) => chapter.id === event.currentTarget.dataset.id
-      )
-    );
-  }
-
-  handleKeyDown(event) {
-    const last = BIOGRAPHY.length - 1;
-    let next;
-    if (event.key in KEY_STEPS) {
-      next =
-        (this.activeIndex + KEY_STEPS[event.key] + BIOGRAPHY.length) %
-        BIOGRAPHY.length;
-    } else if (event.key === "Home") {
-      next = 0;
-    } else if (event.key === "End") {
-      next = last;
-    } else {
-      return;
-    }
-    event.preventDefault();
-    this.select(next);
-    this.focusPending = true;
-  }
-
-  select(index) {
-    if (index >= 0) {
-      this.activeIndex = index;
-    }
+  get chapters() {
+    return BIOGRAPHY.map((chapter, index) => ({
+      ...chapter,
+      number: padNumber(index + 1),
+      className: index % 2 ? "chapter chapter_reverse" : "chapter"
+    }));
   }
 
   renderedCallback() {
-    if (this.focusPending) {
-      this.focusPending = false;
-      this.template
-        .querySelector(`[data-id="${this.activeChapter.id}"]`)
-        .focus();
+    if (!this.revealInitialized) {
+      this.revealInitialized = true;
+      this.stopReveal = observeReveal(this.template);
+      this.revealReady = Boolean(this.stopReveal);
+    }
+  }
+
+  disconnectedCallback() {
+    if (this.stopReveal) {
+      this.stopReveal();
     }
   }
 }

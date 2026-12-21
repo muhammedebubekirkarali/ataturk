@@ -27,9 +27,61 @@
       </template>
     </ol>
     <p class="disclaimer">
-      Tarihler ve alıntılar bu kaynaklardan derlenmiştir. Sözler, okunabilirlik
-      için günümüz yazımıyla verilmiştir; akademik çalışmalarda birincil
-      kaynaklara başvurulması önerilir.
+      Tarihler ve alıntılar bu kaynaklardan derlenmiştir. Kısa sözler
+      okunabilirlik için günümüz yazımıyla, Gençliğe Hitabe ise Nutuk'taki özgün
+      söyleyişiyle verilmiştir; akademik çalışmalarda birincil kaynaklara
+      başvurulması önerilir.
     </p>
+
+    <h3 class="credits__title">Görsel künyeleri</h3>
+    <p class="credits__intro">
+      Fotoğrafların çoğu kamu malıdır. Atıf gerektiren lisanslı fotoğraflar
+      yazarlarının adıyla ve lisans koşullarıyla kullanılmıştır. Açıklamalar
+      fotoğrafın Wikimedia Commons sayfasına bağlanır.
+    </p>
+    <ol class="credits">
+      <template for:each={imageCredits} for:item="credit">
+        <li key={credit.id} class="credits__item">
+          <a
+            class="credits__caption"
+            href={credit.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            >{credit.caption}<span class="visually-hidden"
+              >&nbsp;(yeni sekmede açılır)</span
+            ></a
+          >
+          <span class="credits__line">{credit.line}</span>
+          <template lwc:if={credit.licenseUrl}>
+            <a
+              class="credits__license"
+              href={credit.licenseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              >{credit.licenseLabel}<span class="visually-hidden"
+                >&nbsp;(yeni sekmede açılır)</span
+              ></a
+            >
+          </template>
+        </li>
+      </template>
+    </ol>
+
+    <ul class="credits credits_other">
+      <template for:each={otherCredits} for:item="credit">
+        <li key={credit.id} class="credits__item">
+          <a
+            class="credits__caption"
+            href={credit.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            >{credit.title}<span class="visually-hidden"
+              >&nbsp;(yeni sekmede açılır)</span
+            ></a
+          >
+          <span class="credits__line">{credit.line}</span>
+        </li>
+      </template>
+    </ul>
   </div>
 </template>

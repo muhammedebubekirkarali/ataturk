@@ -1,14 +1,34 @@
 @import "c/ataturkStyles";
 
 :host {
+  --ata-focus: var(--ata-gold-soft);
   display: block;
 }
 
 .stage {
-  padding: 1.25rem 1.5rem 2rem;
-  border: 1px solid var(--ata-line);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.5rem 1.5rem 2rem;
+  border: 1px solid var(--ata-night-line);
   border-radius: var(--ata-radius);
-  background: var(--ata-paper);
+  background: var(--ata-night);
+}
+
+/* Kalpaklı portre: sağda, metnin altında kalacak şekilde koyulaştırılmış */
+.stage__photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  width: 70%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(1) contrast(1.1);
+  opacity: 0.32;
+  -webkit-mask-image: linear-gradient(to left, #000 20%, transparent 95%);
+  mask-image: linear-gradient(to left, #000 20%, transparent 95%);
 }
 
 .stage__bar {
@@ -20,9 +40,10 @@
 
 .counter {
   margin: 0;
-  color: var(--ata-muted);
-  font-size: 0.9375rem;
-  font-weight: 600;
+  color: var(--ata-on-dark-muted);
+  font-family: var(--ata-font-label);
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -35,18 +56,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   padding: 0;
-  border: 2px solid var(--ata-red-dark);
+  border: 1px solid rgba(242, 234, 220, 0.35);
   border-radius: 50%;
-  background: var(--ata-surface);
-  color: var(--ata-red-dark);
+  background: rgba(11, 9, 8, 0.4);
+  color: var(--ata-on-dark);
   cursor: pointer;
+  transition:
+    border-color 0.2s var(--ata-ease),
+    background-color 0.2s var(--ata-ease);
 }
 
 .control:hover {
-  background: #fdf0f0;
+  border-color: var(--ata-gold);
+  background: rgba(201, 164, 92, 0.14);
 }
 
 .control__icon {
@@ -55,15 +80,16 @@
 }
 
 .featured {
-  margin: 0.5rem 0 0;
+  max-width: 46rem;
+  margin: 1.5rem 0 0;
 }
 
 .featured__mark {
   display: block;
-  height: 3.25rem;
+  height: 3.5rem;
   color: var(--ata-red);
-  font-family: var(--ata-font-serif);
-  font-size: 6rem;
+  font-family: var(--ata-font-display);
+  font-size: 7rem;
   line-height: 1;
 }
 
@@ -73,11 +99,12 @@
 
 .featured__quote p {
   margin: 0;
-  max-width: 52rem;
-  color: var(--ata-ink);
-  font-family: var(--ata-font-serif);
-  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
-  line-height: 1.35;
+  color: var(--ata-on-dark);
+  font-family: var(--ata-font-display);
+  font-size: clamp(1.875rem, 4.2vw, 3.25rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -85,30 +112,62 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
-  margin-top: 1.5rem;
-  font-size: 0.9375rem;
+  margin-top: 1.75rem;
 }
 
 .featured__source {
-  color: var(--ata-ink-soft);
-  font-weight: 600;
+  color: var(--ata-gold-soft);
+  font-family: var(--ata-font-label);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .featured__date {
-  color: var(--ata-muted);
+  color: var(--ata-on-dark-muted);
+  font-family: var(--ata-font-label);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+}
+
+.stage__credit {
+  max-width: 34rem;
+  margin: 2.5rem 0 0;
+  color: var(--ata-on-dark-muted);
 }
 
 .topics {
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.topics .chip {
+  border-color: var(--ata-night-line);
+  color: var(--ata-on-dark);
+}
+
+.topics .chip:hover {
+  border-color: var(--ata-on-dark-muted);
+}
+
+.topics .chip[aria-current="true"] {
+  border-color: var(--ata-gold);
+  background: var(--ata-gold);
+  color: var(--ata-black);
 }
 
 @media (min-width: 900px) {
   .stage {
-    padding: 1.5rem 2.5rem 2.5rem;
+    padding: 2rem 3rem 2.5rem;
+  }
+
+  .stage__photo {
+    width: 48%;
+    opacity: 0.45;
   }
 
   /* Kısa ve uzun sözler arasında geçişte konu düğmeleri yerinden oynamasın */
   .featured {
-    min-height: 17rem;
+    min-height: 20rem;
   }
 }

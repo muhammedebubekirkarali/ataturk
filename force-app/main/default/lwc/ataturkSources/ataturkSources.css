@@ -12,35 +12,48 @@
 }
 
 .source {
+  position: relative;
   display: grid;
   gap: 0.25rem;
-  padding: 1rem 0;
+  padding: 1.125rem 0;
   border-bottom: 1px solid var(--ata-line);
 }
 
+/* Büyük harfe çevrilmez: "Kinross" gibi yabancı adlar Türkçe kuralla "KİNROSS" olurdu */
 .source__author {
   color: var(--ata-muted);
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-family: var(--ata-font-label);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .source__title {
   color: var(--ata-ink);
-  font-family: var(--ata-font-serif);
-  font-size: 1.125rem;
+  font-family: var(--ata-font-display);
+  font-size: 1.375rem;
   font-style: italic;
+  font-weight: 500;
 }
 
-/* .sources öneki, sitenin genel bağlantı kuralını yener */
-.sources .source__title_link {
+/* :host öneki, sitenin genel bağlantı kuralını yener */
+:host .source__title_link,
+:host .credits__caption,
+:host .credits__license {
   justify-self: start;
-  color: var(--ata-red-dark);
-  font-style: normal;
+  color: var(--ata-red-text);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
-.sources .source__title_link:hover {
+:host .source__title_link {
+  font-style: normal;
+}
+
+:host .source__title_link:hover,
+:host .credits__caption:hover,
+:host .credits__license:hover {
   text-decoration-thickness: 2px;
 }
 
@@ -51,10 +64,65 @@
 
 .disclaimer {
   max-width: 46rem;
-  margin: 1.5rem 0 0;
+  margin: 1.75rem 0 0;
   color: var(--ata-muted);
   font-size: 0.9375rem;
   line-height: 1.6;
+}
+
+.credits__title {
+  margin: 4rem 0 0;
+  font-family: var(--ata-font-display);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.credits__intro {
+  max-width: 46rem;
+  margin: 0.75rem 0 1.5rem;
+  color: var(--ata-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.credits {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ata-line);
+  list-style: none;
+}
+
+.credits_other {
+  margin-top: 2rem;
+}
+
+.credits__item {
+  position: relative;
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--ata-line);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+:host .credits__caption {
+  color: var(--ata-ink);
+  text-decoration-color: var(--ata-line-strong);
+}
+
+.credits__line {
+  color: var(--ata-muted);
+  font-family: var(--ata-font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+:host .credits__license {
+  font-family: var(--ata-font-label);
+  font-size: 0.75rem;
 }
 
 @media (min-width: 900px) {
@@ -66,5 +134,10 @@
 
   .source__detail {
     text-align: right;
+  }
+
+  .credits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
   }
 }

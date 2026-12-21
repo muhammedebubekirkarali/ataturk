@@ -1,5 +1,5 @@
 import { LightningElement } from "lwc";
-import { REFORM_CATEGORIES, REFORMS } from "c/ataturkData";
+import { REFORM_CATEGORIES, REFORM_PHOTOS, REFORMS } from "c/ataturkData";
 import { ALL, filterReforms } from "c/ataturkHelpers";
 
 const CATEGORY_LABELS = Object.fromEntries(
@@ -10,6 +10,7 @@ const CATEGORY_LABELS = Object.fromEntries(
  * Alana göre filtrelenebilen ve Türkçe karakterlere duyarsız aranabilen inkılap listesi.
  */
 export default class AtaturkReforms extends LightningElement {
+  photos = REFORM_PHOTOS;
   selectedCategory = ALL;
   query = "";
 

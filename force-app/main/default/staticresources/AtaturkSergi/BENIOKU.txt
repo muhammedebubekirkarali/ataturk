@@ -1,0 +1,13 @@
+AtaturkSergi statik kaynağı
+===========================
+
+Mustafa Kemal Atatürk tanıtım sitesinin görselleri ve yazı tipleri.
+
+gorseller/   Arşiv fotoğrafları (JPEG, en uzun kenarı en çok 1600 piksel). Her fotoğrafın yazarı,
+             kaynağı, lisansı ve Wikimedia Commons sayfası lwc/ataturkData/ataturkData.js içindeki
+             IMAGES listesinde; sitede de "Kaynakça > Görsel künyeleri" bölümünde gösterilir.
+             Fotoğrafların çoğu kamu malıdır; CC BY ve CC BY-SA lisanslı olanlar yazarlarına atıfla,
+             aynı lisans koşullarıyla kullanılır.
+imza.svg     Mustafa Kemal Atatürk'ün imzası (kamu malı). Vektör: Ichwan Palongengi, Wikimedia Commons;
+             koyu zemin için açık renge boyanmıştır.
+fontlar/     Cormorant Garamond, Source Sans 3 ve Jost (SIL Open Font License 1.1) ve fonts.css.

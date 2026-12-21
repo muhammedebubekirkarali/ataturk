@@ -1,14 +1,18 @@
 <template>
-  <div class="site" lang="tr" onkeydown={handleKeyDown}>
+  <div class={rootClass} lang="tr" onkeydown={handleKeyDown}>
     <a
       class="skip-link"
-      href="#giris"
-      data-target="giris"
+      href="#hayati"
+      data-target="hayati"
       onclick={handleNavClick}
       >İçeriğe atla</a
     >
 
-    <header class="masthead">
+    <div class="progress" aria-hidden="true">
+      <div class="progress__bar"></div>
+    </div>
+
+    <header class={mastheadClass}>
       <div class="container masthead__inner">
         <a
           class="brand"
@@ -19,85 +23,126 @@
           <c-ataturk-flag class="brand__flag"></c-ataturk-flag>
           <span class="brand__name">Mustafa Kemal Atatürk</span>
         </a>
-
+        <p class="masthead__current label" aria-hidden="true">{currentLabel}</p>
         <button
           class="menu-toggle"
           type="button"
           aria-expanded={menuExpanded}
-          aria-controls="ana-menu"
+          aria-controls="icindekiler"
           onclick={handleMenuToggle}
         >
-          <svg class="menu-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M4 7h16M4 12h16M4 17h16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            ></path>
-          </svg>
-          <span>Menü</span>
+          <span class="menu-toggle__label">{menuLabel}</span>
+          <span class="menu-toggle__icon" aria-hidden="true">
+            <span class="menu-toggle__line"></span>
+            <span class="menu-toggle__line"></span>
+          </span>
         </button>
-
-        <nav class={navClass} id="ana-menu" aria-label="Bölümler">
-          <ul class="nav__list">
-            <template for:each={navItems} for:item="item">
-              <li key={item.id} class="nav__item">
-                <a
-                  class={item.className}
-                  href={item.href}
-                  data-target={item.id}
-                  aria-current={item.ariaCurrent}
-                  onclick={handleNavClick}
-                  >{item.label}</a
-                >
-              </li>
-            </template>
-          </ul>
-        </nav>
       </div>
     </header>
 
+    <nav class={menuClass} id="icindekiler" aria-label="İçindekiler">
+      <div class="container menu__inner">
+        <template for:each={menuParts} for:item="part">
+          <div key={part.id} class="menu__part">
+            <p class="menu__part-title label" aria-hidden="true">
+              {part.label}
+            </p>
+            <ol class="menu__list" aria-label={part.label}>
+              <template for:each={part.items} for:item="item">
+                <li key={item.id} class="menu__item">
+                  <a
+                    class={item.className}
+                    href={item.href}
+                    data-target={item.id}
+                    aria-current={item.ariaCurrent}
+                    onclick={handleNavClick}
+                  >
+                    <span class="menu__index" aria-hidden="true"
+                      >{item.number}</span
+                    >
+                    <span class="menu__text">{item.label}</span>
+                  </a>
+                </li>
+              </template>
+            </ol>
+          </div>
+        </template>
+      </div>
+    </nav>
+
     <main class="main">
       <section class="hero" data-section="giris" aria-labelledby="hero-baslik">
+        <div class="hero__media">
+          <img
+            class="hero__portrait"
+            src={heroImage.src}
+            alt={heroImage.alt}
+            width={heroImage.width}
+            height={heroImage.height}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
         <div class="container hero__inner">
           <div class="hero__content">
-            <p class="hero__eyebrow">{hero.eyebrow}</p>
+            <p class="hero__years label">
+              <span class="hero__rule" aria-hidden="true"></span>
+              <span>{yearsText}</span>
+            </p>
             <h1 class="hero__title" id="hero-baslik" tabindex="-1">
-              {hero.name}
+              <span class="hero__first">{titleFirst}</span>
+              <span class="hero__last">{hero.lastName}</span>
             </h1>
-            <p class="hero__lifespan">{hero.lifespan}</p>
             <p class="hero__lead">{hero.lead}</p>
+            <img
+              class="hero__signature"
+              src={signatureUrl}
+              alt=""
+              width="572"
+              height="205"
+            />
             <div class="hero__actions">
-              <a
-                class="hero__button hero__button_primary"
-                href="#hayati"
-                data-target="hayati"
-                onclick={handleNavClick}
-                >Hayatını keşfet</a
-              >
-              <a
-                class="hero__button"
-                href="#kronoloji"
-                data-target="kronoloji"
-                onclick={handleNavClick}
-                >Kronolojiye göz at</a
-              >
+              <template for:each={heroActions} for:item="action">
+                <a
+                  key={action.id}
+                  class={action.className}
+                  href={action.href}
+                  data-target={action.target}
+                  onclick={handleNavClick}
+                >
+                  <span>{action.label}</span>
+                  <svg
+                    class="hero__action-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d={action.iconPath}
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                </a>
+              </template>
             </div>
           </div>
-
-          <figure class="hero__aside">
-            <c-ataturk-flag
-              class="hero__emblem"
-              variant="emblem"
-            ></c-ataturk-flag>
-            <blockquote class="hero__motto">
-              <p>“{hero.motto}”</p>
-            </blockquote>
-            <figcaption class="hero__motto-source">
-              Mustafa Kemal Atatürk
-            </figcaption>
-          </figure>
+        </div>
+        <div class="container hero__footer">
+          <a
+            class="hero__cue"
+            href="#hayati"
+            data-target="hayati"
+            tabindex="-1"
+            aria-hidden="true"
+            onclick={handleNavClick}
+          >
+            <span class="label">Keşfet</span>
+            <span class="hero__cue-line"></span>
+          </a>
+          <p class="hero__credit credit">{heroCredit}</p>
         </div>
       </section>
 
@@ -108,7 +153,7 @@
           </h2>
           <dl class="facts__list">
             <template for:each={facts} for:item="fact">
-              <div key={fact.id} class="fact">
+              <div key={fact.id} class="fact" data-reveal>
                 <dt class="fact__label">{fact.label}</dt>
                 <dd class="fact__value">{fact.value}</dd>
                 <dd class="fact__detail">{fact.detail}</dd>
@@ -118,31 +163,47 @@
         </div>
       </section>
 
-      <c-ataturk-section name="hayati" data-section="hayati">
+      <c-ataturk-section name="hayati" tone="paper" data-section="hayati">
         <c-ataturk-biography></c-ataturk-biography>
       </c-ataturk-section>
 
-      <c-ataturk-section name="kronoloji" tone="paper" data-section="kronoloji">
+      <c-ataturk-section
+        name="kronoloji"
+        tone="surface"
+        data-section="kronoloji"
+      >
         <c-ataturk-timeline></c-ataturk-timeline>
       </c-ataturk-section>
 
-      <c-ataturk-section name="komutan" data-section="komutan">
+      <c-ataturk-section
+        name="milli-mucadele"
+        tone="night"
+        data-section="milli-mucadele"
+      >
+        <c-ataturk-journey></c-ataturk-journey>
+      </c-ataturk-section>
+
+      <c-ataturk-section name="komutan" tone="paper" data-section="komutan">
         <c-ataturk-battles></c-ataturk-battles>
       </c-ataturk-section>
 
       <c-ataturk-section
         name="inkilaplar"
-        tone="paper"
+        tone="surface"
         data-section="inkilaplar"
       >
         <c-ataturk-reforms></c-ataturk-reforms>
       </c-ataturk-section>
 
-      <c-ataturk-section name="ilkeler" tone="dark" data-section="ilkeler">
+      <c-ataturk-section name="ilkeler" tone="night" data-section="ilkeler">
         <c-ataturk-principles></c-ataturk-principles>
       </c-ataturk-section>
 
-      <c-ataturk-section name="sozler" data-section="sozler">
+      <c-ataturk-section name="hitabe" tone="black" data-section="hitabe">
+        <c-ataturk-address></c-ataturk-address>
+      </c-ataturk-section>
+
+      <c-ataturk-section name="sozler" tone="black" data-section="sozler">
         <c-ataturk-quotes></c-ataturk-quotes>
       </c-ataturk-section>
 
@@ -150,11 +211,15 @@
         <c-ataturk-works></c-ataturk-works>
       </c-ataturk-section>
 
-      <c-ataturk-section name="anitkabir" data-section="anitkabir">
+      <c-ataturk-section name="galeri" tone="night" data-section="galeri">
+        <c-ataturk-gallery></c-ataturk-gallery>
+      </c-ataturk-section>
+
+      <c-ataturk-section name="anitkabir" tone="paper" data-section="anitkabir">
         <c-ataturk-anitkabir></c-ataturk-anitkabir>
       </c-ataturk-section>
 
-      <c-ataturk-section name="kaynakca" tone="paper" data-section="kaynakca">
+      <c-ataturk-section name="kaynakca" tone="surface" data-section="kaynakca">
         <c-ataturk-sources></c-ataturk-sources>
       </c-ataturk-section>
     </main>
@@ -162,11 +227,15 @@
     <footer class="footer">
       <div class="container footer__inner">
         <div class="footer__brand">
-          <c-ataturk-flag class="footer__flag"></c-ataturk-flag>
-          <div>
-            <p class="footer__name">Mustafa Kemal Atatürk</p>
-            <p class="footer__dates">1881 – 1938</p>
-          </div>
+          <img
+            class="footer__signature"
+            src={signatureUrl}
+            alt=""
+            width="572"
+            height="205"
+          />
+          <p class="footer__name">Mustafa Kemal Atatürk</p>
+          <p class="footer__dates label">1881 – 1938</p>
         </div>
         <p class="footer__motto">“Yurtta sulh, cihanda sulh.”</p>
         <a
@@ -175,7 +244,16 @@
           data-target="giris"
           onclick={handleNavClick}
         >
-          <span aria-hidden="true">↑</span>
+          <svg class="footer__top-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 19V5M6 11l6-6 6 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
           <span>Başa dön</span>
         </a>
       </div>
@@ -183,7 +261,8 @@
         <p class="footer__note">
           Bu site, Mustafa Kemal Atatürk'ün hayatını, mücadelesini ve mirasını
           tanıtmak amacıyla hazırlanmıştır. Bilgiler kaynakçada yer alan
-          eserlere ve resmî kaynaklara dayanır.
+          eserlere ve resmî kaynaklara dayanır; fotoğrafların künyeleri
+          kaynakçadadır.
         </p>
       </div>
     </footer>

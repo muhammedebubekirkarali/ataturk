@@ -148,3 +148,84 @@ export function findAnniversaries(events, today) {
 export function formatDaysUntil(days) {
   return days === 1 ? "Yarın" : `${days} gün sonra`;
 }
+
+export function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+/**
+ * Kök içindeki [data-reveal] öğelerine görünüme girdiklerinde data-visible ekler.
+ * Tarayıcı desteklemiyorsa ya da hareket azaltılmak isteniyorsa hiçbir şey yapmaz.
+ *
+ * @returns {Function|null} gözlemciyi kapatan fonksiyon; gözlemci kurulmadıysa null
+ */
+export function observeReveal(root, selector = "[data-reveal]") {
+  if (typeof IntersectionObserver !== "function" || prefersReducedMotion()) {
+    return null;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute("data-visible", "");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+  );
+  root
+    .querySelectorAll(selector)
+    .forEach((element) => observer.observe(element));
+  return () => observer.disconnect();
+}
+
+// Türkiye saati yıl boyu UTC+3'tür; 10 Kasım 09.05 TSİ = 06.05 UTC
+const COMMEMORATION = { month: 10, day: 10, hour: 6, minute: 5 };
+const MINUTE_MS = 60 * 1000;
+
+function commemorationAt(year) {
+  const { month, day, hour, minute } = COMMEMORATION;
+  return Date.UTC(year, month, day, hour, minute);
+}
+
+/**
+ * Bir sonraki 10 Kasım 09.05 saygı duruşuna kalan süre.
+ * Saygı duruşu dakikası içindeyken active true olur.
+ */
+export function commemorationStatus(now = new Date()) {
+  const time = now.getTime();
+  let target = commemorationAt(now.getUTCFullYear());
+  if (time >= target + MINUTE_MS) {
+    target = commemorationAt(now.getUTCFullYear() + 1);
+  }
+  const remaining = Math.max(0, target - time);
+  const minutes = Math.ceil(remaining / MINUTE_MS);
+  return {
+    active: time >= target,
+    target: new Date(target),
+    days: Math.floor(minutes / (24 * 60)),
+    hours: Math.floor((minutes % (24 * 60)) / 60),
+    minutes: minutes % 60
+  };
+}
+
+/** "323 gün 21 saat", "5 saat 12 dakika", "8 dakika" */
+export function formatCountdown({ days, hours, minutes }) {
+  if (days > 0) {
+    return hours > 0 ? `${days} gün ${hours} saat` : `${days} gün`;
+  }
+  if (hours > 0) {
+    return minutes > 0 ? `${hours} saat ${minutes} dakika` : `${hours} saat`;
+  }
+  return `${minutes} dakika`;
+}
+
+/** 1 → "01" */
+export function padNumber(value) {
+  return String(value).padStart(2, "0");
+}

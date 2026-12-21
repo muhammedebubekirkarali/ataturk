@@ -1,5 +1,8 @@
 import { LightningElement } from "lwc";
 import { QUOTES } from "c/ataturkData";
+import { getImage } from "c/ataturkAssets";
+
+const PHOTO = getImage("kalpakli-1922");
 
 /**
  * Önceki/sonraki düğmeleri ve konu seçicisiyle gezilen sözler.
@@ -7,6 +10,11 @@ import { QUOTES } from "c/ataturkData";
  */
 export default class AtaturkQuotes extends LightningElement {
   index = 0;
+  photo = PHOTO;
+
+  get photoCredit() {
+    return `Arka plan: ${PHOTO.caption} ${PHOTO.credit}`;
+  }
 
   get current() {
     return QUOTES[this.index];

@@ -8,6 +8,8 @@ function render(props = {}) {
   return element;
 }
 
+const text = (node) => node.textContent.replace(/\s+/g, " ").trim();
+
 describe("c-ataturk-section", () => {
   afterEach(() => {
     while (document.body.firstChild) {
@@ -15,32 +17,34 @@ describe("c-ataturk-section", () => {
     }
   });
 
-  it("bölüm adına göre üst başlığı, başlığı ve giriş metnini çizer", () => {
-    const element = render({ name: "ilkeler", tone: "dark" });
+  it("kısmı, üst başlığı, başlığı ve giriş metnini çizer", () => {
+    const element = render({ name: "ilkeler", tone: "night" });
     const root = element.shadowRoot;
     const heading = root.querySelector("h2");
 
-    expect(heading.textContent).toBe("Atatürk İlkeleri");
-    expect(root.querySelector(".section__eyebrow").textContent).toBeTruthy();
+    expect(text(heading)).toBe("Atatürk İlkeleri");
+    expect(text(root.querySelector(".section__part"))).toBe("III · Cumhuriyet");
+    expect(text(root.querySelector(".section__eyebrow"))).toBe("Altı ilke");
     expect(root.querySelector(".section__lead").textContent).toBeTruthy();
     expect(root.querySelector("section").className).toBe(
-      "section section_dark"
+      "section section_night"
     );
     expect(root.querySelector("section").getAttribute("aria-labelledby")).toBe(
       heading.id
     );
   });
 
-  it("bilinmeyen tonda beyaz zemine döner", () => {
+  it("bilinmeyen tonda kâğıt zemine döner", () => {
     const element = render({ name: "hayati", tone: "neon" });
     expect(element.shadowRoot.querySelector("section").className).toBe(
-      "section section_white"
+      "section section_paper"
     );
   });
 
   it("bilinmeyen bölüm adında boş başlık çizer", () => {
     const element = render({ name: "yok" });
-    expect(element.shadowRoot.querySelector("h2").textContent).toBe("");
+    expect(text(element.shadowRoot.querySelector("h2"))).toBe("");
+    expect(text(element.shadowRoot.querySelector(".section__part"))).toBe("");
   });
 
   it("focusHeading odağı bölüm başlığına taşır", () => {

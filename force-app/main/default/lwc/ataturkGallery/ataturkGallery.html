@@ -1,0 +1,118 @@
+<template>
+  <div class={rootClass}>
+    <ul class="grid">
+      <template for:each={items} for:item="item">
+        <li key={item.id} class="grid__item" data-reveal>
+          <button
+            class="tile"
+            type="button"
+            aria-haspopup="dialog"
+            data-index={item.index}
+            onclick={handleOpen}
+          >
+            <img
+              class="tile__img"
+              src={item.src}
+              alt=""
+              width={item.width}
+              height={item.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="tile__caption">{item.caption}</span>
+          </button>
+        </li>
+      </template>
+    </ul>
+
+    <dialog
+      class="lightbox"
+      aria-labelledby="galeri-sayac"
+      onclose={handleDialogClose}
+      onkeydown={handleDialogKeyDown}
+    >
+      <div class="lightbox__inner">
+        <div class="lightbox__bar">
+          <p class="lightbox__counter label" id="galeri-sayac">
+            {counterLabel}
+          </p>
+          <div class="lightbox__actions">
+            <div class="lightbox__steps">
+              <button
+                class="lightbox__step lightbox__step_previous"
+                type="button"
+                onclick={handlePrevious}
+              >
+                <svg
+                  class="lightbox__icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M15 5l-7 7 7 7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+                <span class="visually-hidden">Önceki fotoğraf</span>
+              </button>
+              <button
+                class="lightbox__step lightbox__step_next"
+                type="button"
+                onclick={handleNext}
+              >
+                <svg
+                  class="lightbox__icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9 5l7 7-7 7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+                <span class="visually-hidden">Sonraki fotoğraf</span>
+              </button>
+            </div>
+            <button class="lightbox__close" type="button" onclick={handleClose}>
+              <span>Kapat</span>
+              <svg
+                class="lightbox__icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6 6l12 12M18 6L6 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <figure class="lightbox__figure">
+          <img
+            class="lightbox__img"
+            src={current.src}
+            alt={current.alt}
+            width={current.width}
+            height={current.height}
+          />
+          <figcaption class="lightbox__caption">
+            <span class="lightbox__text">{current.caption}</span>
+            <span class="credit lightbox__credit">{current.credit}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </dialog>
+  </div>
+</template>

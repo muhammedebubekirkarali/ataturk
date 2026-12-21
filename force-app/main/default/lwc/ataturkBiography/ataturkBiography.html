@@ -1,44 +1,41 @@
 <template>
-  <div class="bio">
-    <div
-      class="bio__tabs"
-      role="tablist"
-      aria-label="Hayatının dönemleri"
-      onkeydown={handleKeyDown}
-    >
-      <template for:each={tabs} for:item="tab">
-        <button
-          key={tab.id}
-          class="bio__tab"
-          type="button"
-          role="tab"
-          id={tab.id}
-          aria-selected={tab.ariaSelected}
-          aria-controls="bio-panel"
-          tabindex={tab.tabIndex}
-          data-id={tab.id}
-          onclick={handleTabClick}
-        >
-          <span class="bio__tab-period">{tab.period}</span>
-          <span class="visually-hidden">,&nbsp;</span>
-          <span class="bio__tab-title">{tab.title}</span>
-        </button>
-      </template>
+  <div class={rootClass}>
+    <div class="intro" data-reveal>
+      <div class="intro__text">
+        <p class="intro__title label">{intro.title}</p>
+        <template for:each={introParagraphs} for:item="paragraph">
+          <p key={paragraph.id} class={paragraph.className}>{paragraph.text}</p>
+        </template>
+      </div>
+      <c-ataturk-figure
+        class="intro__figure"
+        image-id={intro.imageId}
+        ratio="natural"
+      ></c-ataturk-figure>
     </div>
 
-    <div
-      class="bio__panel"
-      role="tabpanel"
-      id="bio-panel"
-      aria-labelledby={activeChapter.id}
-      tabindex="0"
-    >
-      <p class="bio__period">{activeChapter.period}</p>
-      <h3 class="bio__title">{activeChapter.title}</h3>
-      <template for:each={activeChapter.paragraphs} for:item="paragraph">
-        <p key={paragraph} class="bio__text">{paragraph}</p>
+    <ol class="chapters">
+      <template for:each={chapters} for:item="chapter">
+        <li key={chapter.id} class={chapter.className} data-reveal>
+          <div class="chapter__text">
+            <p class="chapter__meta">
+              <span class="chapter__number" aria-hidden="true"
+                >{chapter.number}</span
+              >
+              <span class="chapter__period label">{chapter.period}</span>
+            </p>
+            <h3 class="chapter__title">{chapter.title}</h3>
+            <template for:each={chapter.paragraphs} for:item="paragraph">
+              <p key={paragraph} class="chapter__paragraph">{paragraph}</p>
+            </template>
+          </div>
+          <c-ataturk-figure
+            class="chapter__figure"
+            image-id={chapter.imageId}
+            ratio="natural"
+          ></c-ataturk-figure>
+        </li>
       </template>
-      <p class="bio__progress">{progressLabel}</p>
-    </div>
+    </ol>
   </div>
 </template>

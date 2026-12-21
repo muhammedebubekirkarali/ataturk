@@ -2,7 +2,10 @@
   <section class={sectionClass} aria-labelledby="bolum-baslik">
     <div class="section__inner">
       <header class="section__header">
-        <p class="section__eyebrow">{section.eyebrow}</p>
+        <div class="section__meta">
+          <p class="section__part label">{partLabel}</p>
+          <p class="section__eyebrow label">{section.eyebrow}</p>
+        </div>
         <h2 class="section__title" id="bolum-baslik" tabindex="-1">
           {section.title}
         </h2>

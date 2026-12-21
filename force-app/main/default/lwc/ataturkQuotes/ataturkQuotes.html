@@ -1,6 +1,15 @@
 <template>
   <div class="quotes">
     <div class="stage">
+      <img
+        class="stage__photo"
+        src={photo.src}
+        alt=""
+        width={photo.width}
+        height={photo.height}
+        loading="lazy"
+        decoding="async"
+      />
       <div class="stage__bar">
         <p class="counter">
           <span aria-hidden="true">{position} / {total}</span>
@@ -56,6 +65,7 @@
           >
         </figcaption>
       </figure>
+      <p class="stage__credit credit">{photoCredit}</p>
     </div>
 
     <div class="chips topics" role="group" aria-label="Konuya göre söz seç">

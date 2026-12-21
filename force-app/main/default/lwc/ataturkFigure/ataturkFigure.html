@@ -1,0 +1,25 @@
+<template>
+  <template lwc:if={image}>
+    <figure class={figureClass}>
+      <div class="figure__frame">
+        <img
+          class="figure__img"
+          src={image.src}
+          alt={altText}
+          width={image.width}
+          height={image.height}
+          loading={loading}
+          decoding="async"
+        />
+      </div>
+      <template lwc:if={hasCaption}>
+        <figcaption class="figure__caption">
+          <template lwc:if={showText}>
+            <span class="figure__text">{image.caption}</span>
+          </template>
+          <span class="credit figure__credit">{image.credit}</span>
+        </figcaption>
+      </template>
+    </figure>
+  </template>
+</template>

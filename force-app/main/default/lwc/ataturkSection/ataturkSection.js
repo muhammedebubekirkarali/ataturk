@@ -1,18 +1,21 @@
 import { LightningElement, api } from "lwc";
-import { SECTIONS } from "c/ataturkData";
+import { PARTS, SECTIONS } from "c/ataturkData";
 
-const TONES = ["white", "paper", "dark"];
-const EMPTY_SECTION = { eyebrow: "", title: "", lead: "" };
+const TONES = ["paper", "surface", "night", "black"];
+const EMPTY_SECTION = { eyebrow: "", title: "", lead: "", part: "" };
+const PART_TITLES = Object.fromEntries(
+  PARTS.map((part) => [part.id, part.title])
+);
 
 /**
- * Sitedeki her bölümün başlığını (üst başlık, h2, giriş metni) çizen sarmalayıcı.
+ * Sitedeki her bölümün başlığını (kısım, üst başlık, h2, giriş metni) çizen sarmalayıcı.
  * Bölüm içeriği varsayılan slot ile verilir.
  */
 export default class AtaturkSection extends LightningElement {
   /** SECTIONS içindeki bölüm kimliği, ör. "hayati" */
   @api name;
-  /** "white" (varsayılan), "paper" veya "dark" */
-  @api tone = "white";
+  /** "paper" (varsayılan), "surface", "night" veya "black" */
+  @api tone = "paper";
 
   get section() {
     return (
@@ -20,8 +23,13 @@ export default class AtaturkSection extends LightningElement {
     );
   }
 
+  get partLabel() {
+    const { part } = this.section;
+    return part ? `${part} · ${PART_TITLES[part]}` : "";
+  }
+
   get sectionClass() {
-    const tone = TONES.includes(this.tone) ? this.tone : "white";
+    const tone = TONES.includes(this.tone) ? this.tone : "paper";
     return `section section_${tone}`;
   }
 

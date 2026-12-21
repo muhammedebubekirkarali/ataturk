@@ -1,0 +1,20 @@
+<template>
+  <figure class={rootClass}>
+    <blockquote class="address__text" data-reveal>
+      <template for:each={paragraphs} for:item="paragraph">
+        <p key={paragraph.id} class={paragraph.className}>{paragraph.text}</p>
+      </template>
+    </blockquote>
+    <figcaption class="address__caption" data-reveal>
+      <img
+        class="address__signature"
+        src={signatureUrl}
+        alt=""
+        width="572"
+        height="205"
+      />
+      <span class="address__source">{sourceLine}</span>
+      <span class="address__note">{address.note}</span>
+    </figcaption>
+  </figure>
+</template>

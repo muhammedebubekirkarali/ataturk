@@ -1,13 +1,23 @@
+import fs from "fs";
+import path from "path";
 import {
+  ADDRESS,
   ANITKABIR,
   BATTLES,
   BIOGRAPHY,
   ERAS,
+  GALLERY,
   HERO,
+  IMAGES,
+  INTRO,
+  JOURNEY,
+  JOURNEY_KINDS,
   KEY_FACTS,
+  PARTS,
   PRINCIPLES,
   QUOTES,
   REFORM_CATEGORIES,
+  REFORM_PHOTOS,
   REFORMS,
   SECTIONS,
   SOURCES,
@@ -15,6 +25,12 @@ import {
   WORKS
 } from "c/ataturkData";
 import { formatIsoDate } from "c/ataturkHelpers";
+import { MAP_HEIGHT, MAP_POINTS, MAP_WIDTH } from "c/ataturkMapData";
+
+const RESOURCE_DIR = path.resolve(
+  __dirname,
+  "../../../staticresources/AtaturkSergi"
+);
 
 const COLLECTIONS = {
   SECTIONS,
@@ -30,7 +46,11 @@ const COLLECTIONS = {
   WORKS,
   SOURCES,
   "ANITKABIR.facts": ANITKABIR.facts,
-  "ANITKABIR.parts": ANITKABIR.parts
+  "ANITKABIR.parts": ANITKABIR.parts,
+  PARTS,
+  JOURNEY,
+  JOURNEY_KINDS,
+  IMAGES
 };
 
 describe("ataturkData", () => {
@@ -40,22 +60,36 @@ describe("ataturkData", () => {
       expect(items.length).toBeGreaterThan(0);
       const ids = items.map((item) => item.id);
       expect(new Set(ids).size).toBe(ids.length);
-      ids.forEach((id) => expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/));
+      ids.forEach((id) =>
+        expect(id).toMatch(/^([a-z0-9]+(-[a-z0-9]+)*|[IVX]+)$/)
+      );
     }
   );
 
-  it("bölümler sayfa sırasında", () => {
+  it("bölümler sayfa sırasında ve her biri bir kısma bağlı", () => {
     expect(SECTIONS.map((section) => section.id)).toEqual([
       "hayati",
       "kronoloji",
+      "milli-mucadele",
       "komutan",
       "inkilaplar",
       "ilkeler",
+      "hitabe",
       "sozler",
       "eserler",
+      "galeri",
       "anitkabir",
       "kaynakca"
     ]);
+    const partIds = PARTS.map((part) => part.id);
+    expect(partIds).toEqual(["I", "II", "III", "IV", "V"]);
+    SECTIONS.forEach((section) => expect(partIds).toContain(section.part));
+    partIds.forEach((id) =>
+      expect(SECTIONS.some((section) => section.part === id)).toBe(true)
+    );
+    // Kısımlar sayfada kesintisiz sırayla gelir
+    const order = SECTIONS.map((section) => partIds.indexOf(section.part));
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
     SECTIONS.forEach((section) => {
       expect(section.label).toBeTruthy();
       expect(section.title).toBeTruthy();
@@ -65,7 +99,108 @@ describe("ataturkData", () => {
 
   it("giriş bilgileri dolu", () => {
     expect(HERO.name).toBe("Mustafa Kemal Atatürk");
+    expect(`${HERO.firstName} ${HERO.lastName}`).toBe(HERO.name);
     expect(HERO.motto).toBe("Egemenlik kayıtsız şartsız milletindir.");
+    const sectionIds = SECTIONS.map((section) => section.id);
+    HERO.actions.forEach((action) =>
+      expect(sectionIds).toContain(action.target)
+    );
+  });
+
+  describe("görseller", () => {
+    const imageIds = IMAGES.map((image) => image.id);
+    const referenced = [
+      HERO.imageId,
+      INTRO.imageId,
+      ANITKABIR.imageId,
+      ...BIOGRAPHY.map((chapter) => chapter.imageId),
+      ...BATTLES.map((battle) => battle.imageId),
+      ...JOURNEY.map((stop) => stop.imageId),
+      ...WORKS.map((work) => work.imageId),
+      ...ANITKABIR.parts.map((part) => part.imageId),
+      ...REFORM_PHOTOS,
+      ...GALLERY
+    ].filter(Boolean);
+
+    it("kullanılan her görselin künyesi var", () => {
+      referenced.forEach((id) => expect(imageIds).toContain(id));
+    });
+
+    it("her künyeli görsel sitede kullanılıyor", () => {
+      imageIds.forEach((id) => expect(referenced).toContain(id));
+    });
+
+    it.each(IMAGES.map((image) => [image.id, image]))(
+      "%s künyesi eksiksiz ve dosyası statik kaynakta",
+      (id, image) => {
+        expect(image.file).toBe(`${id}.jpg`);
+        ["alt", "caption", "author", "source", "license"].forEach((key) =>
+          expect(image[key]).toBeTruthy()
+        );
+        expect(image.width).toBeGreaterThan(0);
+        expect(image.height).toBeGreaterThan(0);
+        expect(image.url).toMatch(
+          /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/
+        );
+        expect(
+          fs.existsSync(path.join(RESOURCE_DIR, "gorseller", image.file))
+        ).toBe(true);
+      }
+    );
+
+    it("atıf gerektiren lisanslı görsellerin lisans bağlantısı var", () => {
+      const attributed = IMAGES.filter((image) => /^CC BY/.test(image.license));
+      expect(attributed.length).toBeGreaterThan(0);
+      attributed.forEach((image) =>
+        expect(image.licenseUrl).toMatch(/^https:\/\/creativecommons\.org\//)
+      );
+    });
+
+    it("imza ve yazı tipi dosyaları statik kaynakta", () => {
+      expect(fs.existsSync(path.join(RESOURCE_DIR, "imza.svg"))).toBe(true);
+      const css = fs.readFileSync(
+        path.join(RESOURCE_DIR, "fontlar", "fonts.css"),
+        "utf8"
+      );
+      const files = [...css.matchAll(/url\('([^']+)'\)/g)].map((m) => m[1]);
+      expect(files.length).toBeGreaterThan(0);
+      files.forEach((file) =>
+        expect(fs.existsSync(path.join(RESOURCE_DIR, "fontlar", file))).toBe(
+          true
+        )
+      );
+    });
+  });
+
+  describe("Millî Mücadele haritası", () => {
+    it("her durağın haritada bir noktası var ve nokta harita içinde", () => {
+      JOURNEY.forEach((stop) => {
+        const point = MAP_POINTS[stop.id];
+        expect(point).toBeDefined();
+        expect(point.x).toBeGreaterThan(0);
+        expect(point.x).toBeLessThan(MAP_WIDTH);
+        expect(point.y).toBeGreaterThan(0);
+        expect(point.y).toBeLessThan(MAP_HEIGHT);
+      });
+    });
+
+    it("duraklar tanımlı türlerde, tarihleri tutarlı ve sıralı", () => {
+      const kinds = JOURNEY_KINDS.map((kind) => kind.id);
+      JOURNEY.forEach((stop) => {
+        expect(kinds).toContain(stop.kind);
+        expect(stop.date).toBe(formatIsoDate(stop.iso));
+      });
+      const isoDates = JOURNEY.map((stop) => stop.iso);
+      expect([...isoDates].sort()).toEqual(isoDates);
+    });
+  });
+
+  it("Gençliğe Hitabe tam metin olarak duruyor", () => {
+    expect(ADDRESS.paragraphs).toHaveLength(3);
+    expect(ADDRESS.paragraphs[0]).toMatch(/^Ey Türk gençliği! Birinci vazifen/);
+    expect(ADDRESS.paragraphs[2]).toMatch(
+      /Muhtaç olduğun kudret, damarlarındaki asil kanda mevcuttur!$/
+    );
   });
 
   it("her olay tanımlı bir döneme, her inkılap tanımlı bir alana ait", () => {

@@ -1,6 +1,12 @@
 <template>
-  <div class="anitkabir">
-    <div class="overview">
+  <div class={rootClass}>
+    <c-ataturk-figure
+      class="banner"
+      image-id={imageId}
+      ratio="wide"
+    ></c-ataturk-figure>
+
+    <div class="overview" data-reveal>
       <p class="intro">{intro}</p>
       <dl class="facts">
         <template for:each={facts} for:item="fact">
@@ -14,16 +20,30 @@
 
     <ul class="parts">
       <template for:each={parts} for:item="part">
-        <li key={part.id} class="card part">
+        <li key={part.id} class={part.className} data-reveal>
+          <template lwc:if={part.imageId}>
+            <c-ataturk-figure
+              class="part__figure"
+              image-id={part.imageId}
+              ratio="portrait"
+              caption="credit"
+            ></c-ataturk-figure>
+          </template>
           <h3 class="part__name">{part.name}</h3>
           <p class="part__text">{part.text}</p>
         </li>
       </template>
     </ul>
 
-    <div class="note">
-      <c-ataturk-flag class="note__flag"></c-ataturk-flag>
-      <p class="note__text">{note}</p>
+    <div class="commemoration" data-reveal>
+      <p class="commemoration__time" aria-hidden="true">
+        <span class="commemoration__day label">10 Kasım</span>
+        <span class="commemoration__clock">09.05</span>
+      </p>
+      <div class="commemoration__body">
+        <p class="note__text">{note}</p>
+        <p class="commemoration__countdown">{countdownText}</p>
+      </div>
     </div>
 
     <p class="more">
@@ -40,7 +60,7 @@
             d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.8"
             stroke-linecap="round"
             stroke-linejoin="round"
           ></path>

@@ -1,12 +1,16 @@
 import {
   ALL,
+  commemorationStatus,
   filterByEra,
   filterReforms,
   findAnniversaries,
   foldTurkish,
+  formatCountdown,
   formatDayMonth,
   formatDaysUntil,
   formatIsoDate,
+  observeReveal,
+  padNumber,
   parseIsoDate,
   todayParts
 } from "c/ataturkHelpers";
@@ -191,5 +195,115 @@ describe("formatDaysUntil", () => {
   it("yarını ve sonraki günleri yazar", () => {
     expect(formatDaysUntil(1)).toBe("Yarın");
     expect(formatDaysUntil(6)).toBe("6 gün sonra");
+  });
+});
+
+describe("commemorationStatus", () => {
+  it("bir sonraki 10 Kasım 09.05'e (TSİ) kalan süreyi hesaplar", () => {
+    const status = commemorationStatus(new Date("2026-12-21T09:00:00Z"));
+    expect(status.active).toBe(false);
+    expect(status.target.toISOString()).toBe("2027-11-10T06:05:00.000Z");
+    expect(status).toMatchObject({ days: 323, hours: 21, minutes: 5 });
+  });
+
+  it("saygı duruşu dakikasında etkin olur", () => {
+    const status = commemorationStatus(new Date("2027-11-10T06:05:30Z"));
+    expect(status.active).toBe(true);
+    expect(status.target.toISOString()).toBe("2027-11-10T06:05:00.000Z");
+  });
+
+  it("dakika geçince bir sonraki yıla geçer", () => {
+    const status = commemorationStatus(new Date("2027-11-10T06:06:00Z"));
+    expect(status.active).toBe(false);
+    expect(status.target.toISOString()).toBe("2028-11-10T06:05:00.000Z");
+    expect(status).toMatchObject({ days: 365, hours: 23, minutes: 59 });
+  });
+
+  it("aynı gün saygı duruşundan önce kalan saati verir", () => {
+    const status = commemorationStatus(new Date("2027-11-10T04:00:00Z"));
+    expect(status).toMatchObject({
+      active: false,
+      days: 0,
+      hours: 2,
+      minutes: 5
+    });
+  });
+});
+
+describe("formatCountdown ve padNumber", () => {
+  it("geri sayımı yazar", () => {
+    expect(formatCountdown({ days: 323, hours: 21, minutes: 5 })).toBe(
+      "323 gün 21 saat"
+    );
+    expect(formatCountdown({ days: 4, hours: 0, minutes: 30 })).toBe("4 gün");
+    expect(formatCountdown({ days: 0, hours: 2, minutes: 5 })).toBe(
+      "2 saat 5 dakika"
+    );
+    expect(formatCountdown({ days: 0, hours: 3, minutes: 0 })).toBe("3 saat");
+    expect(formatCountdown({ days: 0, hours: 0, minutes: 8 })).toBe("8 dakika");
+  });
+
+  it("sayıları iki haneye tamamlar", () => {
+    expect(padNumber(1)).toBe("01");
+    expect(padNumber(12)).toBe("12");
+  });
+});
+
+describe("observeReveal", () => {
+  afterEach(() => {
+    delete window.IntersectionObserver;
+    delete window.matchMedia;
+  });
+
+  function makeRoot() {
+    const root = document.createElement("div");
+    ["a", "b", "c"].forEach((text, index) => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      if (index < 2) {
+        paragraph.setAttribute("data-reveal", "");
+      }
+      root.appendChild(paragraph);
+    });
+    return root;
+  }
+
+  it("IntersectionObserver yoksa hiçbir şey yapmaz", () => {
+    expect(observeReveal(makeRoot())).toBeNull();
+  });
+
+  it("hareket azaltılmak isteniyorsa hiçbir şey yapmaz", () => {
+    window.IntersectionObserver = jest.fn();
+    window.matchMedia = jest.fn().mockReturnValue({ matches: true });
+    expect(observeReveal(makeRoot())).toBeNull();
+    expect(window.IntersectionObserver).not.toHaveBeenCalled();
+  });
+
+  it("görünüme giren öğeleri işaretler ve bir daha izlemez", () => {
+    let callback;
+    const observer = {
+      observe: jest.fn(),
+      unobserve: jest.fn(),
+      disconnect: jest.fn()
+    };
+    window.IntersectionObserver = jest.fn((cb) => {
+      callback = cb;
+      return observer;
+    });
+    const root = makeRoot();
+    const stop = observeReveal(root);
+    const [first, second] = root.querySelectorAll("[data-reveal]");
+
+    expect(observer.observe).toHaveBeenCalledTimes(2);
+    callback([
+      { target: first, isIntersecting: true },
+      { target: second, isIntersecting: false }
+    ]);
+    expect(first.hasAttribute("data-visible")).toBe(true);
+    expect(second.hasAttribute("data-visible")).toBe(false);
+    expect(observer.unobserve).toHaveBeenCalledWith(first);
+
+    stop();
+    expect(observer.disconnect).toHaveBeenCalled();
   });
 });

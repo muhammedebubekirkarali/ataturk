@@ -1,16 +1,26 @@
 <template>
-  <ol class="battles">
+  <ol class={rootClass}>
     <template for:each={battles} for:item="battle">
-      <li key={battle.id} class="card battle">
-        <p class="battle__years">{battle.years}</p>
-        <h3 class="battle__name">{battle.name}</h3>
-        <p class="battle__role">{battle.role}</p>
-        <p class="battle__text">{battle.text}</p>
-        <template lwc:if={battle.quote}>
-          <blockquote class="battle__quote">
-            <p>“{battle.quote}”</p>
-          </blockquote>
+      <li key={battle.id} class={battle.className} data-reveal>
+        <template lwc:if={battle.imageId}>
+          <c-ataturk-figure
+            class="battle__figure"
+            image-id={battle.imageId}
+            ratio="landscape"
+            caption="credit"
+          ></c-ataturk-figure>
         </template>
+        <div class="battle__body">
+          <p class="battle__years label">{battle.years}</p>
+          <h3 class="battle__name">{battle.name}</h3>
+          <p class="battle__role">{battle.role}</p>
+          <p class="battle__text">{battle.text}</p>
+          <template lwc:if={battle.quote}>
+            <blockquote class="battle__quote">
+              <p>“{battle.quote}”</p>
+            </blockquote>
+          </template>
+        </div>
       </li>
     </template>
   </ol>

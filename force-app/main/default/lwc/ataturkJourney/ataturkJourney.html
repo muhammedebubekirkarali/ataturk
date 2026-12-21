@@ -1,0 +1,134 @@
+<template>
+  <div class={rootClass}>
+    <div class="journey__map" data-reveal>
+      <svg
+        class="map"
+        viewBox={viewBox}
+        role="img"
+        aria-labelledby="harita-baslik harita-aciklama"
+      >
+        <title id="harita-baslik">Millî Mücadele haritası</title>
+        <desc id="harita-aciklama">{mapDescription}</desc>
+        <path class="map__neighbors" d={neighbors}></path>
+        <path class="map__land" d={turkey}></path>
+        <path class="map__lakes" d={lakes}></path>
+        <path class="map__route map__route_sea" d={seaRoute}></path>
+        <path
+          class="map__route map__route_land"
+          d={landRoute}
+          pathLength="1"
+        ></path>
+        <template for:each={markers} for:item="marker">
+          <g
+            key={marker.id}
+            class={marker.className}
+            transform={marker.transform}
+            data-id={marker.id}
+            onclick={handleMarkerClick}
+          >
+            <circle class="marker__halo" r="16"></circle>
+            <circle class="marker__dot" r="5.5"></circle>
+            <text
+              class="marker__label"
+              x={marker.dx}
+              y={marker.dy}
+              text-anchor={marker.anchor}
+            >
+              {marker.place}
+            </text>
+          </g>
+        </template>
+      </svg>
+      <ul class="legend">
+        <template for:each={legend} for:item="kind">
+          <li key={kind.id} class={kind.className}>{kind.label}</li>
+        </template>
+      </ul>
+      <p class="map__credit credit">
+        Harita verisi: Natural Earth (kamu malı). Yollar yaklaşık olarak
+        gösterilmiştir.
+      </p>
+    </div>
+
+    <div class="journey__panel">
+      <div class="stop" aria-live="polite" aria-atomic="true">
+        <p class="stop__meta">
+          <span class="badge stop__kind">{selected.kindLabel}</span>
+          <time class="stop__date" datetime={selected.iso}
+            >{selected.date}</time
+          >
+        </p>
+        <h3 class="stop__title">{selected.title}</h3>
+        <p class="stop__place label">{selected.place}</p>
+        <p class="stop__text">{selected.text}</p>
+        <template lwc:if={selected.imageId}>
+          <c-ataturk-figure
+            class="stop__figure"
+            image-id={selected.imageId}
+            tone="dark"
+            caption="credit"
+          ></c-ataturk-figure>
+        </template>
+      </div>
+
+      <div class="stop__controls">
+        <button
+          class="stop__nav stop__nav_previous"
+          type="button"
+          onclick={handlePrevious}
+        >
+          <svg class="stop__nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M15 5l-7 7 7 7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+          <span class="visually-hidden">Önceki durak</span>
+        </button>
+        <p class="stop__counter label">
+          <span aria-hidden="true">{position} / {total}</span>
+          <span class="visually-hidden">{counterLabel}</span>
+        </p>
+        <button
+          class="stop__nav stop__nav_next"
+          type="button"
+          onclick={handleNext}
+        >
+          <svg class="stop__nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9 5l7 7-7 7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+          <span class="visually-hidden">Sonraki durak</span>
+        </button>
+      </div>
+
+      <ol class="stops" aria-label="Duraklar">
+        <template for:each={stops} for:item="stop">
+          <li key={stop.id} class="stops__item">
+            <button
+              class={stop.className}
+              type="button"
+              aria-current={stop.current}
+              data-id={stop.id}
+              onclick={handleStopClick}
+            >
+              <span class="stops__date">{stop.date}</span>
+              <span class="visually-hidden">,&nbsp;</span>
+              <span class="stops__place">{stop.place}</span>
+            </button>
+          </li>
+        </template>
+      </ol>
+    </div>
+  </div>
+</template>

@@ -1,0 +1,78 @@
+@import "c/ataturkStyles";
+
+:host {
+  display: block;
+}
+
+.figure {
+  margin: 0;
+}
+
+.figure__frame {
+  overflow: hidden;
+  border-radius: var(--ata-radius);
+  background: var(--ata-paper-deep);
+}
+
+.figure_dark .figure__frame {
+  background: var(--ata-night-raised);
+}
+
+.figure__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(0.15) contrast(1.02);
+  transition: transform 1.2s var(--ata-ease);
+}
+
+.figure_portrait .figure__frame {
+  aspect-ratio: 4 / 5;
+}
+
+.figure_landscape .figure__frame {
+  aspect-ratio: 3 / 2;
+}
+
+.figure_square .figure__frame {
+  aspect-ratio: 1;
+}
+
+.figure_wide .figure__frame {
+  aspect-ratio: 16 / 9;
+}
+
+.figure_portrait .figure__img,
+.figure_landscape .figure__img,
+.figure_square .figure__img,
+.figure_wide .figure__img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.figure__caption {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  padding-left: 0.875rem;
+  border-left: 2px solid var(--ata-red);
+}
+
+.figure__text {
+  color: var(--ata-ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.figure_dark .figure__text {
+  color: var(--ata-on-dark);
+}
+
+.figure_dark .figure__credit {
+  color: var(--ata-on-dark-muted);
+}
+
+.figure_dark .figure__caption {
+  border-left-color: var(--ata-gold);
+}

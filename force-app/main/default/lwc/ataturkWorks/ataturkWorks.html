@@ -1,21 +1,31 @@
 <template>
   <div class="works">
     <article class="featured" aria-labelledby="one-cikan-eser">
-      <div class="featured__meta">
-        <span class="featured__badge">Öne çıkan eser</span>
-        <span class="visually-hidden">,&nbsp;</span>
-        <span class="featured__year">{featured.year}</span>
+      <c-ataturk-figure
+        class="featured__cover"
+        image-id={featured.imageId}
+        ratio="natural"
+        caption="credit"
+      ></c-ataturk-figure>
+      <div class="featured__body">
+        <p class="featured__meta">
+          <span class="featured__badge label">Öne çıkan eser</span>
+          <span class="visually-hidden">,&nbsp;</span>
+          <span class="featured__year label">{featured.year}</span>
+        </p>
+        <h3 class="featured__title" id="one-cikan-eser">{featured.title}</h3>
+        <p class="featured__text">{featured.text}</p>
       </div>
-      <h3 class="featured__title" id="one-cikan-eser">{featured.title}</h3>
-      <p class="featured__text">{featured.text}</p>
     </article>
 
     <ul class="grid">
       <template for:each={others} for:item="work">
-        <li key={work.id} class="card work">
+        <li key={work.id} class="work">
           <p class="work__year">{work.year}</p>
-          <h3 class="work__title">{work.title}</h3>
-          <p class="work__text">{work.text}</p>
+          <div class="work__body">
+            <h3 class="work__title">{work.title}</h3>
+            <p class="work__text">{work.text}</p>
+          </div>
         </li>
       </template>
     </ul>
