@@ -19,6 +19,8 @@
 }
 
 .bio__tab {
+  /* İçindeki gizli ayraçların konum kutusu olsun; yoksa sayfa yatayda taşar */
+  position: relative;
   display: flex;
   flex: none;
   flex-direction: column;

@@ -4,13 +4,13 @@
   "contentBody": {
     "languages": [
       {
-        "locale": "tr",
-        "label": "Turkish",
+        "locale": "en_US",
+        "label": "English (US)",
         "isActive": true,
         "isAuthoringOnly": false
       }
     ],
-    "defaultLocale": "tr"
+    "defaultLocale": "en_US"
   },
   "urlName": "languagecontent"
 }

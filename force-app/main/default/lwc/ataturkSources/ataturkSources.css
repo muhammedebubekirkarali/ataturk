@@ -31,7 +31,8 @@
   font-style: italic;
 }
 
-.source__title_link {
+/* .sources öneki, sitenin genel bağlantı kuralını yener */
+.sources .source__title_link {
   justify-self: start;
   color: var(--ata-red-dark);
   font-style: normal;
@@ -39,7 +40,7 @@
   text-underline-offset: 3px;
 }
 
-.source__title_link:hover {
+.sources .source__title_link:hover {
   text-decoration-thickness: 2px;
 }
 

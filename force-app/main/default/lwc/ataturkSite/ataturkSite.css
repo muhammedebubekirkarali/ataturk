@@ -21,8 +21,13 @@
   padding: 0 1.25rem;
 }
 
+/*
+ * Barındıran sitenin genel bağlantı kuralı (a:link:not(...), özgüllük 0,2,2)
+ * renk, zemin ve alt çizgiyi ezmesin diye bağlantı kuralları .site ile başlar.
+ */
+
 /* İçeriğe atla bağlantısı: yalnızca klavye odağında görünür */
-.skip-link {
+.site .skip-link {
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
@@ -35,7 +40,7 @@
   text-decoration: none;
 }
 
-.skip-link:not(:focus) {
+.site .skip-link:not(:focus) {
   width: 1px;
   height: 1px;
   padding: 0;
@@ -62,7 +67,7 @@
   min-height: 64px;
 }
 
-.brand {
+.site .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
@@ -129,7 +134,7 @@
   list-style: none;
 }
 
-.nav__link {
+.site .nav__link {
   display: block;
   padding: 0.625rem 0.875rem;
   border-radius: var(--ata-radius-small);
@@ -138,11 +143,11 @@
   text-decoration: none;
 }
 
-.nav__link:hover {
+.site .nav__link:hover {
   background: var(--ata-paper-deep);
 }
 
-.nav__link_active {
+.site .nav__link_active {
   background: var(--ata-paper);
   color: var(--ata-red-dark);
   box-shadow: inset 3px 0 0 var(--ata-red);
@@ -225,7 +230,7 @@
   margin-top: 2.25rem;
 }
 
-.hero__button {
+.site .hero__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -238,17 +243,17 @@
   text-decoration: none;
 }
 
-.hero__button:hover {
+.site .hero__button:hover {
   background: rgba(255, 255, 255, 0.12);
 }
 
-.hero__button_primary {
+.site .hero__button_primary {
   border-color: #ffffff;
   background: #ffffff;
   color: var(--ata-red-dark);
 }
 
-.hero__button_primary:hover {
+.site .hero__button_primary:hover {
   background: #fdecec;
 }
 
@@ -394,7 +399,7 @@
   font-style: italic;
 }
 
-.footer__top {
+.site .footer__top {
   justify-self: start;
   display: inline-flex;
   align-items: center;
@@ -408,7 +413,7 @@
   text-decoration: none;
 }
 
-.footer__top:hover {
+.site .footer__top:hover {
   border-color: var(--ata-on-dark-muted);
 }
 
@@ -452,7 +457,7 @@
     text-align: center;
   }
 
-  .footer__top {
+  .site .footer__top {
     justify-self: end;
   }
 }
@@ -478,12 +483,12 @@
     padding: 0;
   }
 
-  .nav__link {
+  .site .nav__link {
     padding: 0.5rem 0.625rem;
     font-size: 0.9375rem;
   }
 
-  .nav__link_active {
+  .site .nav__link_active {
     border-radius: 0;
     background: transparent;
     box-shadow: inset 0 -2px 0 var(--ata-red);

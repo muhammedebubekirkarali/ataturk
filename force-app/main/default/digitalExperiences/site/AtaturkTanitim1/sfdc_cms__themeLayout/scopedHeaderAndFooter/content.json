@@ -4,7 +4,7 @@
   "contentBody": {
     "component": {
       "attributes": {
-        "hideThemeFooter": false,
+        "hideThemeFooter": true,
         "showThemeFooterAtBottom": true,
         "stickyThemeHeader": false
       },

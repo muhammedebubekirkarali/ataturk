@@ -11,7 +11,7 @@
   "sourceApiVersion": "68.0",
   "replacements": [
     {
-      "filename": "force-app/main/default/networks/Ataturk.network-meta.xml",
+      "filename": "force-app/main/default/networks/AtaturkTanitim.network-meta.xml",
       "stringToReplace": "site-admin@example.com",
       "replaceWithEnv": "SITE_ADMIN_EMAIL"
     }

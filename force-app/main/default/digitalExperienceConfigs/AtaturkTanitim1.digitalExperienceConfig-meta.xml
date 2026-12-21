@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <DigitalExperienceConfig xmlns="http://soap.sforce.com/2006/04/metadata">
-    <label>Ataturk</label>
+    <label>AtaturkTanitim</label>
     <site>
-        <urlPathPrefix>ataturk</urlPathPrefix>
+        <urlPathPrefix>ataturktanitim</urlPathPrefix>
     </site>
-    <space>site/Ataturk1</space>
+    <space>site/AtaturkTanitim1</space>
 </DigitalExperienceConfig>
