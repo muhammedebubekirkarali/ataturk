@@ -70,8 +70,6 @@ npm run lint             # ESLint
 npm run prettier:verify  # Biçim denetimi
 ```
 
-Kurulum adımları [KURULUM.md](KURULUM.md) dosyasındadır.
-
 ## İçerik hakkında
 
 Tarihler ve alıntılar kaynakçadaki eserlerden ve resmî kaynaklardan
