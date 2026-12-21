@@ -2,7 +2,7 @@
   "name": "ataturk",
   "private": true,
   "version": "1.0.0",
-  "description": "Mustafa Kemal Atatürk tanıtım sitesi: Salesforce Experience Cloud (LWR) ve Lightning Web Components",
+  "description": "Mustafa Kemal Atatürk tanıtım sitesi",
   "scripts": {
     "lint": "eslint **/{aura,lwc}/**/*.js",
     "test": "npm run test:unit",
